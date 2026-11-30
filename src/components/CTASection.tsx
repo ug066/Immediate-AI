@@ -1,0 +1,51 @@
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+
+type Props = {
+  id?: string;
+  title: string;
+  sub: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+};
+
+export default function CTASection({ id, title, sub, primary, secondary }: Props) {
+  return (
+    <section
+      id={id}
+      className="relative overflow-hidden border-t border-white/5 py-32 md:py-40"
+    >
+      <div
+        className="absolute left-1/2 top-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-volt/10 blur-[150px]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-4xl px-6 text-center">
+        <Reveal>
+          <p className="label">Get Started</p>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 className="mt-8 font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+            {title}
+          </h2>
+        </Reveal>
+        <Reveal delay={180}>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+            {sub}
+          </p>
+        </Reveal>
+        <Reveal delay={260}>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link href={primary.href} className="btn btn-volt">
+              {primary.label} <span className="arr" aria-hidden="true">→</span>
+            </Link>
+            {secondary && (
+              <Link href={secondary.href} className="btn btn-ghost">
+                {secondary.label}
+              </Link>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
