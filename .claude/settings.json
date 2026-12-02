@@ -8,7 +8,9 @@
       "Bash(curl -s https://immediateai.cc/)",
       "Bash(curl -s -o /dev/null -w \"Home: %{http_code}\\\\n\" http://localhost:3000/)",
       "Bash(curl -s http://localhost:3000/)",
-      "Bash(curl -s \"https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22%5D\")"
+      "Bash(curl -s \"https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22%5D\")",
+      "Bash(node -e \"const s=require\\('sharp'\\);s\\('public/immediateai-img01.jpg'\\).metadata\\(\\).then\\(m=>console.log\\('dims:',m.width+'x'+m.height,'format:',m.format,'size:',Math.round\\(m.size/1024\\)+'kb'\\)\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);console.log\\('file exists:',fs.existsSync\\('public/immediateai-img01.jpg'\\)\\)\")"
     ]
   }
 }
