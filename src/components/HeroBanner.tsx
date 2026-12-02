@@ -1,18 +1,15 @@
 import Link from "next/link";
 
-const CANDLES = [
-  { o: 210, c: 240, h: 190, l: 252 },
-  { o: 240, c: 222, h: 210, l: 258 },
-  { o: 222, c: 196, h: 180, l: 236 },
-  { o: 196, c: 164, h: 146, l: 208 },
-  { o: 164, c: 186, h: 138, l: 196 },
-  { o: 186, c: 148, h: 132, l: 200 },
-  { o: 148, c: 122, h: 104, l: 160 },
-  { o: 122, c: 142, h: 100, l: 150 },
-  { o: 142, c: 108, h: 92, l: 156 },
-  { o: 108, c: 88, h: 74, l: 122 },
-  { o: 88, c: 66, h: 56, l: 100 },
-  { o: 66, c: 52, h: 42, l: 80 },
+const MAP_DOTS = Array.from({ length: 46 }, (_, i) => {
+  const x = (i * 137 + 40) % 600;
+  const y = ((i * 89 + 25) % 300) + 20;
+  return [x, y] as const;
+});
+
+const LINE_POINTS: Array<readonly [number, number]> = [
+  [230, 192],
+  [450, 130],
+  [590, 66],
 ];
 
 const TICKER = [
@@ -32,7 +29,7 @@ export default function HeroBanner() {
         aria-hidden="true"
       />
 
-      <div className="relative h-[300px] overflow-hidden rounded-2xl border border-[#ffffff]/10 bg-gradient-to-br from-[#151b2e] via-[#0e1220] to-[#0a0c15] p-[30px] shadow-[0_40px_100px_-30px_rgba(10,12,20,0.55)] md:h-[340px]">
+      <div className="relative h-[340px] overflow-hidden rounded-2xl border border-[#ffffff]/10 bg-gradient-to-br from-[#151b2e] via-[#0e1220] to-[#0a0c15] px-[30px] py-[50px] shadow-[0_40px_100px_-30px_rgba(10,12,20,0.55)] md:h-[380px]">
         {/* grid texture */}
         <div
           className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:56px_56px]"
@@ -48,7 +45,7 @@ export default function HeroBanner() {
           aria-hidden="true"
         />
 
-        {/* candlestick chart on the right */}
+        {/* glowing market line with world map dots */}
         <svg
           viewBox="0 0 600 340"
           preserveAspectRatio="xMidYMid meet"
@@ -56,63 +53,66 @@ export default function HeroBanner() {
           aria-hidden="true"
         >
           <defs>
+            <linearGradient id="hb-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#d97706" />
+              <stop offset="1" stopColor="#ffb806" />
+            </linearGradient>
             <linearGradient id="hb-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffb806" stopOpacity="0.10" />
+              <stop offset="0" stopColor="#ffb806" stopOpacity="0.14" />
               <stop offset="1" stopColor="#ffb806" stopOpacity="0" />
             </linearGradient>
+            <filter id="hb-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
           </defs>
-          {[60, 130, 200, 270].map((y) => (
+
+          {/* dotted world map */}
+          {MAP_DOTS.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r="2" fill="#ffffff" opacity="0.14" />
+          ))}
+
+          {[100, 220].map((y) => (
             <line
               key={y}
               x1="0"
               y1={y}
               x2="600"
               y2={y}
-              stroke="rgba(255,255,255,0.06)"
+              stroke="rgba(255,255,255,0.05)"
               strokeDasharray="4 10"
             />
           ))}
+
+          {/* area fill */}
           <path
-            d="M 10 260 L 590 340 L 590 340 L 10 340 Z"
+            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66 L 590 340 L 20 340 Z"
             fill="url(#hb-area)"
           />
-          {CANDLES.map((c, i) => {
-            const x = 24 + i * 48;
-            const up = c.c > c.o;
-            const color = up ? "#ffb806" : "#ff6b5e";
-            const top = Math.min(c.o, c.c);
-            const height = Math.max(Math.abs(c.c - c.o), 4);
-            return (
-              <g key={i} opacity="0.9">
-                <line
-                  x1={x + 9}
-                  y1={c.h}
-                  x2={x + 9}
-                  y2={c.l}
-                  stroke={color}
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  opacity="0.8"
-                />
-                <rect
-                  x={x}
-                  y={top}
-                  width="18"
-                  height={height}
-                  rx="2"
-                  fill={color}
-                />
-              </g>
-            );
-          })}
+          {/* glow stroke */}
           <path
-            d="M 24 228 C 130 218, 220 190, 320 170 S 500 120, 585 96"
+            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66"
             fill="none"
-            stroke="#ffffff"
-            strokeOpacity="0.5"
-            strokeWidth="2"
+            stroke="#ffb806"
+            strokeWidth="6"
+            strokeLinecap="round"
+            opacity="0.35"
+            filter="url(#hb-glow)"
+          />
+          {/* main line */}
+          <path
+            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66"
+            fill="none"
+            stroke="url(#hb-line)"
+            strokeWidth="2.5"
             strokeLinecap="round"
           />
+          {/* pulse points on the line */}
+          {LINE_POINTS.map(([x, y], i) => (
+            <g key={i}>
+              <circle cx={x} cy={y} r="8" fill="#ffb806" opacity="0.25" />
+              <circle cx={x} cy={y} r="3.5" fill="#ffb806" />
+            </g>
+          ))}
         </svg>
 
         {/* banner text */}
