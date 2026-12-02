@@ -41,20 +41,68 @@ const POINTS = [
   {
     title: "Pattern Recognition",
     text: "Triangles, ranges, breakouts and reversals get flagged automatically so you stop missing setups hidden in noise.",
+    icon: "target",
   },
   {
     title: "Key Levels Marked",
     text: "Support and resistance areas are drawn for you. You always know where the market has turned before.",
+    icon: "layers",
   },
   {
     title: "Indicators Translated",
     text: "Momentum, volume and trend readings arrive as simple sentences, not colored lines you have to decode.",
+    icon: "chat",
   },
   {
     title: "Multiple Timeframes",
     text: "See what the long term says and what the short term is doing. Both views sit beside each other.",
+    icon: "clock",
   },
 ];
+
+function PointIcon({ name }: { name: string }) {
+  const common = {
+    width: 26,
+    height: 26,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "#a8760a",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  if (name === "target") {
+    return (
+      <svg {...common} aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </svg>
+    );
+  }
+  if (name === "layers") {
+    return (
+      <svg {...common} aria-hidden="true">
+        <path d="M12 3 2 9l10 6 10-6-10-6Z" />
+        <path d="m2 15 10 6 10-6" />
+      </svg>
+    );
+  }
+  if (name === "chat") {
+    return (
+      <svg {...common} aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5Z" />
+        <path d="M8.5 10.5h7M8.5 13.5h4" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </svg>
+  );
+}
 
 const FAQS = [
   {
@@ -180,7 +228,8 @@ export default function AITradingChartAnalysisPage() {
             {POINTS.map((p, i) => (
               <Reveal key={p.title} delay={i * 80}>
                 <div className="border-t border-white/8 pt-8">
-                  <h3 className="font-display text-xl font-medium">{p.title}</h3>
+                  <PointIcon name={p.icon} />
+                  <h3 className="mt-5 font-display text-xl font-medium">{p.title}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-mist">
                     {p.text}
                   </p>
