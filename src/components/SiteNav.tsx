@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/ai-trading-platform", label: "AI Trading Platform" },
   { href: "/automated-trading-system", label: "Trading System" },
   { href: "/automated-trading-software", label: "Trading Software" },
@@ -56,7 +57,7 @@ export default function SiteNav() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-7">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-6">
             {LINKS.map((l) => (
               <Link
                 key={l.href}

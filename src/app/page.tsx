@@ -537,24 +537,20 @@ export default function Home() {
             </h2>
           </Reveal>
 
-          <div className="relative mt-24 grid gap-14 md:grid-cols-3 md:gap-10">
+          <div className="relative mt-24">
             <div
-              className="absolute left-0 right-0 top-[7px] hidden h-px bg-white/10 md:block"
+              className="absolute left-0 right-0 top-2 hidden h-px bg-white/10 md:block"
               aria-hidden="true"
             />
-            {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 120}>
-                <div className="relative">
-                  <span
-                    className="relative z-10 block h-4 w-4 rounded-full bg-volt ring-4 ring-volt/15"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className={
-                      i === 0 ? "mt-8" : i === 1 ? "mt-8 md:mt-20" : "mt-8 md:mt-12"
-                    }
-                  >
-                    <p className="text-sm font-semibold text-volt">
+            <div className="grid gap-14 md:grid-cols-3 md:gap-10">
+              {STEPS.map((s, i) => (
+                <Reveal key={s.title} delay={i * 120}>
+                  <div className="relative">
+                    <span
+                      className="relative z-10 block h-4 w-4 rounded-full bg-volt ring-4 ring-volt/15"
+                      aria-hidden="true"
+                    />
+                    <p className="mt-8 text-sm font-semibold text-volt">
                       Step {s.num}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-semibold">
@@ -562,9 +558,9 @@ export default function Home() {
                     </h3>
                     <p className="mt-4 leading-relaxed text-mist">{s.text}</p>
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
