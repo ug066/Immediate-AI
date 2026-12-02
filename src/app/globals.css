@@ -134,6 +134,13 @@ summary:focus-visible {
 .btn:hover .arr {
   transform: translateX(5px);
 }
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
 
 .reveal {
   opacity: 0;

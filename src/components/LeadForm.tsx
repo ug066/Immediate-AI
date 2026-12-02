@@ -142,7 +142,6 @@ export default function LeadForm({
     } else if (phone.trim().length < 6) {
       e.phone = "Please enter a valid phone number.";
     }
-    if (!agreed) e.privacy = "You must agree to continue.";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -249,6 +248,7 @@ export default function LeadForm({
       }`}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor={`${formName}-first`} className={labelCls}>
             First Name <span className={errCls}>*</span>
@@ -347,6 +347,8 @@ export default function LeadForm({
           )}
         </div>
 
+        </div>
+
         <input type="hidden" name="source_page" value={pathname} readOnly />
         <input type="hidden" name="form_name" value={formName} readOnly />
         <input
@@ -365,34 +367,39 @@ export default function LeadForm({
               name="privacy"
               type="checkbox"
               checked={agreed}
-              onChange={(e) => {
-                setAgreed(e.target.checked);
-                clearError("privacy");
-              }}
+              onChange={(e) => setAgreed(e.target.checked)}
               className="mt-1 h-4 w-4 shrink-0 accent-volt"
             />
             <label
               htmlFor={`${formName}-privacy`}
               className={checkboxLabelCls}
             >
-              I agree to the{" "}
-              <Link href="/privacy-policy" className="underline">
-                Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link href="/risk-disclaimer" className="underline">
-                Risk Disclaimer
+              By creating an account you agree to our{" "}
+              <Link
+                href="/terms-and-conditions"
+                className={`font-semibold underline ${
+                  dark ? "text-[#ffb806]" : "text-volt"
+                }`}
+              >
+                Terms And Conditions
               </Link>
+              . Trading carries risk. See our{" "}
+              <Link
+                href="/risk-disclaimer"
+                className={`font-semibold underline ${
+                  dark ? "text-[#ffb806]" : "text-volt"
+                }`}
+              >
+                Risk Disclaimer
+              </Link>{" "}
+              before you start.
             </label>
           </div>
-          {errors.privacy && (
-            <p className={`mt-2 text-sm ${errCls}`}>{errors.privacy}</p>
-          )}
         </div>
 
         <button
           type="submit"
-          disabled={status === "submitting"}
+          disabled={status === "submitting" || !agreed}
           aria-busy={status === "submitting"}
           className="btn btn-volt w-full"
         >

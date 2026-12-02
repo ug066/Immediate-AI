@@ -563,25 +563,6 @@ export default function Home() {
                   submitLabel="Create Free Account"
                 />
               </Reveal>
-              <Reveal delay={250}>
-                <p className="mt-8 text-sm leading-relaxed text-[#8a8880]">
-                  By creating an account you agree to our{" "}
-                  <Link
-                    href="/terms-and-conditions"
-                    className="font-semibold text-[#ffb806] underline"
-                  >
-                    Terms And Conditions
-                  </Link>
-                  . Trading carries risk. See our{" "}
-                  <Link
-                    href="/risk-disclaimer"
-                    className="font-semibold text-[#ffb806] underline"
-                  >
-                    Risk Disclaimer
-                  </Link>{" "}
-                  before you start.
-                </p>
-              </Reveal>
             </div>
           </div>
         </div>
