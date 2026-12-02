@@ -140,7 +140,7 @@ export default function AITradingChartAnalysisPage() {
       />
 
       <section className="border-t border-white/5">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:px-10">
           <div>
             <Reveal>
               <p className="label">The Basics</p>
