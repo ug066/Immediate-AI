@@ -20,7 +20,11 @@
       "Bash(curl -s -o /dev/null -w \"Page: %{http_code}\\\\n\" http://localhost:3000/automated-trading-software)",
       "Bash(curl -s -o /dev/null -w \"Image: %{http_code}\\\\n\" http://localhost:3000/immediateai-img04.avif)",
       "Bash(curl -s -o /dev/null -w \"Live: %{http_code}\\\\n\" https://immediateai.cc/automated-trading-software)",
-      "Bash(curl -s https://immediateai.cc/automated-trading-software)"
+      "Bash(curl -s https://immediateai.cc/automated-trading-software)",
+      "Bash(curl -s -o /dev/null -w \"Page: %{http_code}\\\\n\" http://localhost:3000/ai-trading-assistant)",
+      "Bash(curl -s -o /dev/null -w \"Image: %{http_code}\\\\n\" http://localhost:3000/immediateai-img05.svg)",
+      "Bash(curl -s -o /dev/null -w \"Live: %{http_code}\\\\n\" https://immediateai.cc/ai-trading-assistant)",
+      "Bash(curl -s https://immediateai.cc/ai-trading-assistant)"
     ]
   }
 }

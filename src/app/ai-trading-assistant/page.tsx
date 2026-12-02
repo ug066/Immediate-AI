@@ -73,19 +73,17 @@ export default function AITradingAssistantPage() {
       />
 
       <section className="border-t border-white/5">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-4">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:px-10">
+          <div>
             <Reveal>
               <p className="label">The Basics</p>
             </Reveal>
-          </div>
-          <div className="lg:col-span-8">
-            <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <Reveal delay={80}>
+              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
                 What Is An AI Trading Assistant?
               </h2>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={150}>
               <p className="mt-8 text-lg leading-relaxed text-mist">
                 An AI trading assistant is a tool that does the research heavy
                 lifting for you. It scans markets, reads charts, flags setups
@@ -93,12 +91,22 @@ export default function AITradingAssistantPage() {
                 language.
               </p>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal delay={220}>
               <p className="mt-6 text-lg leading-relaxed text-mist">
                 It is not a replacement for your judgment. It is support for
                 your judgment. An AI powered trading assistant makes you faster,
                 not careless.
               </p>
+            </Reveal>
+          </div>
+          <div>
+            <Reveal delay={120}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/immediateai-img05.svg"
+                alt="AI trading assistant working beside a trader"
+                className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 bg-coal object-cover"
+              />
             </Reveal>
           </div>
         </div>
