@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import LegalDoc from "@/components/LegalDoc";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/risk-disclaimer",
   title: "Risk Disclaimer",
   description:
     "Read the Immediate AI risk disclaimer before you trade. Trading carries risk. AI tools cannot predict markets or guarantee profits.",
-  ...seo("/risk-disclaimer"),
-};
+});
 
 const SECTIONS = [
   {

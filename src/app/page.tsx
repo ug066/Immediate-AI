@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import HeroVideo from "@/components/HeroVideo";
 import HeroBanner from "@/components/HeroBanner";
@@ -10,12 +10,13 @@ import FaqList from "@/components/FaqList";
 import LeadForm from "@/components/LeadForm";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "AI Trading Platform And Trading Bot For Global Traders",
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: "Immediate AI | AI Trading Platform & Trading Bot",
   description:
-    "Immediate AI is an AI trading platform with market analysis, chart analysis, trading signals, paper trading, a strategy builder and backtesting. Trade with a plan, not a guess.",
-  ...seo("/"),
-};
+    "Immediate AI is an AI trading platform with market analysis, chart analysis, signals, paper trading, a strategy builder and backtesting. Trade with a plan.",
+  absoluteTitle: true,
+});
 
 const FEATURES = [
   {

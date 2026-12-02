@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import LongForm from "@/components/LongForm";
+import { SOFTWARE_DEEP_DIVE } from "@/content/deepDives";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import FaqList from "@/components/FaqList";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "Automated Trading Software | AI Trading Software That Explains Itself",
+export const metadata: Metadata = pageMeta({
+  path: "/automated-trading-software",
+  title: "Automated Trading Software & Tools",
   description:
-    "Automated trading software that scans markets, marks charts and checks risk in plain language. AI trading software built for traders who want tools that explain themselves.",
-  ...seo("/automated-trading-software"),
-};
+    "Automated trading software that scans markets, marks charts, backtests and checks risk in plain language. See the tools and how to choose software safely.",
+});
 
 const COMPARISON = [
   {
@@ -188,6 +190,8 @@ export default function AutomatedTradingSoftwarePage() {
           </div>
         </div>
       </section>
+
+      <LongForm {...SOFTWARE_DEEP_DIVE} />
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">

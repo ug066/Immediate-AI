@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -11,13 +12,17 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const DEFAULT_DESCRIPTION =
+  "Immediate AI is an AI trading platform with market analysis, chart analysis, signals, paper trading, a strategy builder and backtesting in one place.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
     default: "Immediate AI | AI Trading Platform",
     template: "%s | Immediate AI",
   },
-  description:
-    "Immediate AI is an AI trading platform built for global traders. Get AI market analysis, chart analysis, trading signals, a paper trading simulator, a strategy builder and backtesting in one place.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "ai trading platform",
     "trading bot",
@@ -28,6 +33,30 @@ export const metadata: Metadata = {
     "ai trading chart analysis",
     "ai trading analyzer",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    title: "Immediate AI | AI Trading Platform",
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Immediate AI | AI Trading Platform",
+    description: DEFAULT_DESCRIPTION,
+  },
   icons: {
     icon: [{ url: "/favicon.webp", type: "image/webp" }],
   },

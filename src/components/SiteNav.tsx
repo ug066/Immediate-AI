@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/automated-trading-software", label: "Trading Software" },
   { href: "/ai-trading-assistant", label: "AI Assistant" },
   { href: "/ai-trading-chart-analysis", label: "Chart Analysis" },
+  { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -57,7 +58,7 @@ export default function SiteNav() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-6">
+          <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-6">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -77,7 +78,7 @@ export default function SiteNav() {
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 xl:hidden"
           >
             <span
               className={`h-[2px] w-6 bg-[#e8e6df] transition-transform duration-300 ${
@@ -94,7 +95,7 @@ export default function SiteNav() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#0d0f14] px-8 pt-[76px] lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#0d0f14] px-8 pt-[76px] xl:hidden">
           <nav className="flex flex-col">
             {LINKS.map((l) => (
               <Link

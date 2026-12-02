@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
 
-export const metadata: Metadata = {
-  title: "Contact | Talk To The Immediate AI Team",
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
+  title: "Contact Us",
   description:
-    "Questions about the Immediate AI trading platform or ready to start? Leave your details and our team will reach out within one business day.",
-  ...seo("/contact"),
-};
+    "Questions about the Immediate AI trading platform? Email support@immediateai.cc or leave your details and our team will reply within one business day.",
+});
 
 const INFO = [
   {
     title: "Email",
-    value: "support@immediateai.com",
-    href: "mailto:support@immediateai.com",
+    value: "support@immediateai.cc",
+    href: "mailto:support@immediateai.cc",
   },
   {
     title: "Community",

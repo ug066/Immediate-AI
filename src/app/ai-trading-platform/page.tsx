@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import LongForm from "@/components/LongForm";
+import { PLATFORM_DEEP_DIVE } from "@/content/deepDives";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -7,12 +9,12 @@ import ChartLine from "@/components/ChartLine";
 import FaqList from "@/components/FaqList";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "AI Trading Platform | Trade With A Plan, Not A Guess",
+export const metadata: Metadata = pageMeta({
+  path: "/ai-trading-platform",
+  title: "AI Trading Platform: Plan Every Trade",
   description:
-    "Immediate AI is an AI trading platform with market analysis, chart analysis, signals, paper trading and backtesting. An automated trading platform that keeps you in control of every trade.",
-  ...seo("/ai-trading-platform"),
-};
+    "An AI trading platform with market analysis, chart analysis, signals, paper trading and backtesting in one place. You stay in control of every trade.",
+});
 
 const TOOLS = [
   {
@@ -239,6 +241,8 @@ export default function AITradingPlatformPage() {
           </div>
         </div>
       </section>
+
+      <LongForm {...PLATFORM_DEEP_DIVE} />
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">

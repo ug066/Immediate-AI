@@ -29,7 +29,11 @@
       "Bash(curl -s -o /dev/null -w \"Image: %{http_code}\\\\n\" http://localhost:3000/immediateai-img06.avif)",
       "Bash(curl -s http://localhost:3000/ai-trading-chart-analysis)",
       "Bash(curl -s -o /dev/null -w \"Live: %{http_code}\\\\n\" https://immediateai.cc/ai-trading-chart-analysis)",
-      "Bash(curl -s https://immediateai.cc/ai-trading-chart-analysis)"
+      "Bash(curl -s https://immediateai.cc/ai-trading-chart-analysis)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(curl -s http://localhost:3000/sitemap.xml)",
+      "Bash(curl -s -o /dev/null -w \"poster: %{http_code}\\\\n\" http://localhost:3000/images/hero-poster.webp)"
     ]
   }
 }

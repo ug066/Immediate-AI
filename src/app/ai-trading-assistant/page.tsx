@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import LongForm from "@/components/LongForm";
+import { ASSISTANT_DEEP_DIVE } from "@/content/deepDives";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -7,12 +9,12 @@ import SignalFeed from "@/components/SignalFeed";
 import FaqList from "@/components/FaqList";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "AI Trading Assistant | An AI Powered Trading Assistant Beside You",
+export const metadata: Metadata = pageMeta({
+  path: "/ai-trading-assistant",
+  title: "AI Trading Assistant That Explains Markets",
   description:
-    "Meet the Immediate AI trading assistant. An AI powered trading assistant that reads markets, explains charts and checks risk. Also works as an AI stock trading assistant for the markets you follow.",
-  ...seo("/ai-trading-assistant"),
-};
+    "An AI trading assistant that reads markets, explains charts and checks risk in plain language, for stocks, crypto, forex and more. You make every decision.",
+});
 
 const HELPS = [
   {
@@ -173,6 +175,8 @@ export default function AITradingAssistantPage() {
           </div>
         </div>
       </section>
+
+      <LongForm {...ASSISTANT_DEEP_DIVE} />
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">

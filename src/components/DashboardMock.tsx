@@ -45,7 +45,7 @@ export default function DashboardMock() {
           </span>
           <span className="mx-auto flex items-center gap-2 rounded-full bg-[#ffffff]/5 px-4 py-1 text-xs text-[#9a9a92]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
-            app.immediateai.com/dashboard
+            app.immediateai.cc/dashboard
           </span>
           <span className="w-12" />
         </div>

@@ -1,25 +1,46 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+import { GUIDES } from "@/content/guides";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+/*
+ * lastModified is a fixed date per page. Update the date when a page's
+ * content really changes; a date that changes on every build tells search
+ * engines nothing and can be ignored by them.
+ */
+const CONTENT_UPDATED = "2026-12-02";
+const LEGAL_UPDATED = "2026-11-30";
 
-const ROUTES: Array<{ path: string; priority: number }> = [
-  { path: "", priority: 1 },
-  { path: "/ai-trading-platform", priority: 0.9 },
-  { path: "/ai-trading-chart-analysis", priority: 0.9 },
-  { path: "/automated-trading-system", priority: 0.8 },
-  { path: "/automated-trading-software", priority: 0.8 },
-  { path: "/ai-trading-assistant", priority: 0.8 },
-  { path: "/contact", priority: 0.6 },
-  { path: "/risk-disclaimer", priority: 0.5 },
-  { path: "/privacy-policy", priority: 0.3 },
-  { path: "/terms-and-conditions", priority: 0.3 },
+const ROUTES: Array<{
+  path: string;
+  priority: number;
+  lastModified: string;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}> = [
+  { path: "", priority: 1, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" },
+  { path: "/ai-trading-platform", priority: 0.9, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
+  { path: "/ai-trading-chart-analysis", priority: 0.9, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
+  { path: "/automated-trading-system", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
+  { path: "/automated-trading-software", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
+  { path: "/ai-trading-assistant", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
+  { path: "/guides", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" },
+  { path: "/contact", priority: 0.6, lastModified: CONTENT_UPDATED, changeFrequency: "yearly" },
+  { path: "/risk-disclaimer", priority: 0.5, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
+  { path: "/privacy-policy", priority: 0.3, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.3, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((r) => ({
-    url: `${BASE}${r.path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
+  const pages = ROUTES.map((r) => ({
+    url: `${SITE_URL}${r.path}`,
+    lastModified: r.lastModified,
+    changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
+  const guides = GUIDES.map((g) => ({
+    url: `${SITE_URL}/guides/${g.slug}`,
+    lastModified: g.updated,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+  return [...pages, ...guides];
 }

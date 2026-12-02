@@ -11,10 +11,31 @@ export default function HeroVideo() {
     const setRate = () => {
       v.playbackRate = 0.6;
     };
-    setRate();
     v.addEventListener("loadedmetadata", setRate);
     v.addEventListener("ratechange", setRate);
+
+    // Load the video only after the page has finished loading, so it does
+    // not compete with text, fonts and images for bandwidth (better LCP).
+    // Visitors who prefer reduced motion keep the static poster.
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const start = () => {
+      if (reduceMotion) return;
+      v.preload = "auto";
+      v.load();
+      v.play().catch(() => {});
+    };
+    let timer: number | undefined;
+    const schedule = () => {
+      timer = window.setTimeout(start, 300);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
     return () => {
+      if (timer) window.clearTimeout(timer);
+      window.removeEventListener("load", schedule);
       v.removeEventListener("loadedmetadata", setRate);
       v.removeEventListener("ratechange", setRate);
     };
@@ -26,11 +47,11 @@ export default function HeroVideo() {
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
         src="/videos/hero.mp4"
-        autoPlay
+        poster="/images/hero-poster.webp"
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
       />
       {/* black layer over the video */}
       <div className="absolute inset-0 bg-black/45" />

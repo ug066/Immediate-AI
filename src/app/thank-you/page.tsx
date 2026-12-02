@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/thank-you",
   title: "Thank You",
-  robots: { index: false },
-  ...seo("/thank-you"),
-};
+  description: "Thanks for contacting Immediate AI.",
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   return (

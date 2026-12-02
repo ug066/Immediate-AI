@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import LongForm from "@/components/LongForm";
+import { SYSTEM_DEEP_DIVE } from "@/content/deepDives";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import FaqList from "@/components/FaqList";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "Automated Trading System | Automation That Keeps You In Control",
+export const metadata: Metadata = pageMeta({
+  path: "/automated-trading-system",
+  title: "Automated Trading System: How It Works",
   description:
-    "An automated trading system that scans markets, tests strategies and manages risk. You approve every trade. Learn how Immediate AI automates the busywork and keeps decisions human.",
-  ...seo("/automated-trading-system"),
-};
+    "What is an automated trading system? Learn the five parts of a rule-based system, how to design and test rules, and the mistakes that break most systems.",
+});
 
 const PARTS = [
   {
@@ -67,13 +69,13 @@ export default function AutomatedTradingSystemPage() {
         label="Automated Trading System"
         title={
           <>
-            An Automated Trading System That{" "}
+            Automated Trading Systems,{" "}
             <span className="font-serif text-volt">
-              Keeps You In Control
+              Explained
             </span>
           </>
         }
-        sub="The system does the scanning, testing and risk math. You approve every trade. That is automation done right."
+        sub="What an automated trading system is, the five parts every system needs, and how to design and test rules that hold up. You approve every trade."
       />
 
       <section className="border-t border-white/5">
@@ -165,6 +167,8 @@ export default function AutomatedTradingSystemPage() {
           </Reveal>
         </div>
       </section>
+
+      <LongForm {...SYSTEM_DEEP_DIVE} />
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">

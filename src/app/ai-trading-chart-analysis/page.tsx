@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import LongForm from "@/components/LongForm";
+import { CHART_DEEP_DIVE } from "@/content/deepDives";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -7,12 +9,12 @@ import Candles from "@/components/Candles";
 import FaqList from "@/components/FaqList";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
-  title: "AI Trading Chart Analysis | Read Charts Without Squinting",
+export const metadata: Metadata = pageMeta({
+  path: "/ai-trading-chart-analysis",
+  title: "AI Trading Chart Analysis In Plain English",
   description:
-    "AI trading chart analysis that spots patterns, marks key levels and translates indicators into plain English. An AI trading analyzer built for traders who want to understand charts fast.",
-  ...seo("/ai-trading-chart-analysis"),
-};
+    "AI trading chart analysis that spots patterns, marks support and resistance and explains indicators in plain English. Learn to read charts faster.",
+});
 
 const STEPS = [
   {
@@ -239,6 +241,8 @@ export default function AITradingChartAnalysisPage() {
           </div>
         </div>
       </section>
+
+      <LongForm {...CHART_DEEP_DIVE} />
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
