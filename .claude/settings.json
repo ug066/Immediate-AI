@@ -41,7 +41,9 @@
       "Bash(curl -s http://localhost:3000/contact)",
       "Bash(curl -s -o /dev/null -w \"Live: %{http_code}\\\\n\" https://immediateai.cc/contact)",
       "Bash(curl -s https://immediateai.cc/contact)",
-      "Bash(curl -s -o /dev/null -w \"Contact: %{http_code}  \" http://localhost:3000/contact)"
+      "Bash(curl -s -o /dev/null -w \"Contact: %{http_code}  \" http://localhost:3000/contact)",
+      "Bash(curl -s https://immediateai.cc/privacy-policy)",
+      "Bash(curl -s https://immediateai.cc/terms-and-conditions)"
     ]
   }
 }
