@@ -280,7 +280,7 @@ export default function LeadForm({
       className={`${dark ? "dark-form" : ""} ${
         panel
           ? dark
-            ? "rounded-2xl border border-[#ffffff]/10 bg-[#ffffff]/[0.04] p-7 shadow-[0_24px_70px_-28px_rgba(0,0,0,0.6)] md:p-9"
+            ? "rounded-2xl border border-[#ffffff]/10 bg-[#0e1220] p-7 shadow-[0_24px_70px_-28px_rgba(0,0,0,0.6)] md:p-9"
             : "rounded-2xl border border-black/10 bg-white p-7 shadow-[0_24px_70px_-28px_rgba(20,21,26,0.28)] md:p-9"
           : ""
       }`}
