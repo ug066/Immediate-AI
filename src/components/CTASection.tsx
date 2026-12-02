@@ -37,7 +37,7 @@ export default function CTASection({
           </h2>
         </Reveal>
         <Reveal delay={180}>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          <p className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-mist">
             {sub}
           </p>
         </Reveal>
