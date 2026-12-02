@@ -192,7 +192,7 @@ function FeatureIcon({ name, size = 22 }: { name: string; size?: number }) {
     height: size,
     viewBox: "0 0 24 24",
     fill: "none",
-    stroke: "#FFB806",
+    stroke: "#a8760a",
     strokeWidth: 1.5,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
@@ -263,7 +263,7 @@ function SecurityIcon({ name }: { name: string }) {
     height: 26,
     viewBox: "0 0 24 24",
     fill: "none",
-    stroke: "#FFB806",
+    stroke: "#a8760a",
     strokeWidth: 1.5,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
@@ -532,22 +532,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. GET STARTED: inverted light band with form */}
+      {/* 5. GET STARTED: soft band with white form panel */}
       <section
         id="get-started"
-        className="relative overflow-hidden border-t border-white/5 bg-paper text-ink"
+        className="relative overflow-hidden border-t border-white/5 bg-coal"
       >
         <div
-          className="absolute -right-32 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-volt/20 blur-[130px]"
+          className="absolute -right-32 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-volt/15 blur-[130px]"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8f6200]">
-                  Get Started
-                </p>
+                <p className="label">Get Started</p>
               </Reveal>
               <Reveal delay={100}>
                 <h2 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
@@ -555,7 +553,7 @@ export default function Home() {
                 </h2>
               </Reveal>
               <Reveal delay={180}>
-                <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink/70">
+                <p className="mt-8 max-w-lg text-lg leading-relaxed text-mist">
                   Your paper trading account opens the moment you sign in.
                   Practice with virtual funds, test your strategies and only
                   move to real markets when your plan proves itself.
@@ -571,16 +569,19 @@ export default function Home() {
                 />
               </Reveal>
               <Reveal delay={250}>
-                <p className="mt-8 text-sm leading-relaxed text-ink/60">
+                <p className="mt-8 text-sm leading-relaxed text-mist/80">
                   By creating an account you agree to our{" "}
                   <Link
                     href="/terms-and-conditions"
-                    className="font-semibold underline"
+                    className="font-semibold text-volt underline"
                   >
                     Terms And Conditions
                   </Link>
                   . Trading carries risk. See our{" "}
-                  <Link href="/risk-disclaimer" className="font-semibold underline">
+                  <Link
+                    href="/risk-disclaimer"
+                    className="font-semibold text-volt underline"
+                  >
                     Risk Disclaimer
                   </Link>{" "}
                   before you start.

@@ -25,7 +25,7 @@ export default function Candles({ className = "" }: { className?: string }) {
         y1="232"
         x2="420"
         y2="232"
-        stroke="rgba(255,255,255,0.08)"
+        stroke="rgba(16,17,19,0.12)"
       />
       {[60, 120, 180].map((y) => (
         <line
@@ -34,14 +34,14 @@ export default function Candles({ className = "" }: { className?: string }) {
           y1={y}
           x2="420"
           y2={y}
-          stroke="rgba(255,255,255,0.04)"
+          stroke="rgba(16,17,19,0.06)"
           strokeDasharray="3 8"
         />
       ))}
       {CANDLES.map((c, i) => {
         const x = 24 + i * 36;
         const up = c.c > c.o;
-        const color = up ? "#FFB806" : "#FF6B5E";
+        const color = up ? "#a8760a" : "#d63c31";
         const top = Math.min(c.o, c.c);
         const height = Math.max(Math.abs(c.c - c.o), 4);
         return (

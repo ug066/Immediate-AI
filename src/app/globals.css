@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0b0e;
-  --color-coal: #0e1014;
-  --color-paper: #f1efe7;
-  --color-mist: #9a9a92;
-  --color-volt: #ffb806;
-  --color-coral: #ff6b5e;
-  --color-iris: #ffd97a;
+  --color-ink: #f7f5f0;
+  --color-coal: #efede6;
+  --color-paper: #14151a;
+  --color-mist: #5c5d57;
+  --color-volt: #a8760a;
+  --color-coral: #d63c31;
+  --color-iris: #d97706;
+  --color-white: #101114;
   --font-display: var(--font-poppins);
   --font-body: var(--font-poppins);
   --font-serif: var(--font-poppins);
@@ -38,7 +39,7 @@ body::after {
 
 ::selection {
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -48,11 +49,11 @@ body::after {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(20, 21, 26, 0.2);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(20, 21, 26, 0.35);
 }
 
 a:focus-visible,
@@ -103,14 +104,14 @@ summary:focus-visible {
 }
 .btn-volt {
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #101114;
 }
 .btn-volt:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
 }
 .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(16, 17, 19, 0.3);
   color: var(--color-paper);
 }
 .btn-ghost:hover {
@@ -136,8 +137,8 @@ summary:focus-visible {
 }
 
 .bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(16, 17, 19, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 17, 19, 0.05) 1px, transparent 1px);
   background-size: 76px 76px;
 }
 
@@ -194,7 +195,7 @@ summary:focus-visible {
 
 .outline-num {
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 184, 6, 0.3);
+  -webkit-text-stroke: 1.2px rgba(168, 118, 10, 0.4);
 }
 
 details > summary {
@@ -211,24 +212,16 @@ details[open] .faq-plus {
   transition: transform 0.3s ease;
 }
 
-/* Keep inputs dark after browser autofill */
+/* Keep inputs light after browser autofill */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #12151c inset;
-  box-shadow: 0 0 0 1000px #12151c inset;
-  -webkit-text-fill-color: #f1efe7;
-  caret-color: #f1efe7;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #14151a;
+  caret-color: #14151a;
   border-radius: 0;
   transition: background-color 9999s ease-in-out 0s;
-}
-.iti-light input:-webkit-autofill,
-.iti-light input:-webkit-autofill:hover,
-.iti-light input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #f1efe7 inset;
-  box-shadow: 0 0 0 1000px #f1efe7 inset;
-  -webkit-text-fill-color: #0a0b0e;
-  caret-color: #0a0b0e;
 }
 
 /* intl-tel-input theme overrides */
@@ -246,12 +239,12 @@ input:-webkit-autofill:focus {
   opacity: 0.6;
 }
 .iti__divider {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(16, 17, 19, 0.25);
 }
 .iti__country-list {
-  background: var(--color-coal);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  background: #ffffff;
+  border: 1px solid rgba(16, 17, 19, 0.15);
+  box-shadow: 0 24px 48px -12px rgba(20, 21, 26, 0.2);
   border-radius: 12px;
   max-height: 260px;
 }
@@ -265,37 +258,11 @@ input:-webkit-autofill:focus {
   color: var(--color-mist);
 }
 .iti__search-input {
-  background: var(--color-coal);
+  background: #ffffff;
   color: var(--color-paper);
 }
 .iti--separate-dial-code .iti__tel-input {
   padding-left: 86px;
-}
-.iti-light .iti__selected-dial-code {
-  color: var(--color-ink);
-}
-.iti-light .iti__arrow {
-  border-top-color: var(--color-ink);
-}
-.iti-light .iti__divider {
-  border-color: rgba(10, 11, 14, 0.25);
-}
-.iti-light .iti__country-list {
-  background: #ffffff;
-  border-color: rgba(10, 11, 14, 0.15);
-}
-.iti-light .iti__country {
-  color: var(--color-ink);
-}
-.iti-light .iti__country.iti__highlight {
-  background: rgba(255, 184, 6, 0.15);
-}
-.iti-light .iti__country-list .iti__dial-code {
-  color: rgba(10, 11, 14, 0.55);
-}
-.iti-light .iti__search-input {
-  background: #ffffff;
-  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

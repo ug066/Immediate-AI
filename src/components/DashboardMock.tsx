@@ -14,37 +14,37 @@ const CANDLES = [
 ];
 
 const SIGNALS = [
-  { tag: "IDEA", color: "text-volt", market: "BTC USD", text: "Momentum turning positive" },
-  { tag: "WATCH", color: "text-iris", market: "EUR USD", text: "Near weekly support" },
-  { tag: "RISK", color: "text-coral", market: "BTC USD", text: "Stop 2.1% below entry" },
-  { tag: "INFO", color: "text-mist", market: "ETH USD", text: "Volume spike, no direction" },
+  { tag: "IDEA", color: "text-[#ffb806]", market: "BTC USD", text: "Momentum turning positive" },
+  { tag: "WATCH", color: "text-[#ffd97a]", market: "EUR USD", text: "Near weekly support" },
+  { tag: "RISK", color: "text-[#ff6b5e]", market: "BTC USD", text: "Stop 2.1% below entry" },
+  { tag: "INFO", color: "text-[#9a9a92]", market: "ETH USD", text: "Volume spike, no direction" },
 ];
 
 const STATS = [
-  { label: "Balance", value: "100,000.00", color: "text-paper" },
-  { label: "P And L", value: "+2,340.80", color: "text-volt" },
-  { label: "Exposure", value: "12.5%", color: "text-paper" },
-  { label: "Win Rate", value: "61.2%", color: "text-paper" },
+  { label: "Balance", value: "100,000.00", color: "text-[#f1efe7]" },
+  { label: "P And L", value: "+2,340.80", color: "text-[#ffb806]" },
+  { label: "Exposure", value: "12.5%", color: "text-[#f1efe7]" },
+  { label: "Win Rate", value: "61.2%", color: "text-[#f1efe7]" },
 ];
 
 export default function DashboardMock() {
   return (
     <div className="relative mx-auto w-full max-w-5xl">
       <div
-        className="absolute -top-10 left-1/2 h-64 w-[560px] -translate-x-1/2 rounded-full bg-volt/10 blur-[110px]"
+        className="absolute -top-10 left-1/2 h-64 w-[560px] -translate-x-1/2 rounded-full bg-[#ffb806]/10 blur-[110px]"
         aria-hidden="true"
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e13] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)]">
+      <div className="relative overflow-hidden rounded-2xl border border-[#ffffff]/10 bg-[#0c0e13] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)]">
         {/* Browser chrome */}
-        <div className="flex items-center gap-3 border-b border-white/8 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-[#ffffff]/8 px-4 py-3">
           <span className="flex gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-coral/60" />
-            <span className="h-2.5 w-2.5 rounded-full bg-volt/50" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ffb806]/50" />
             <span className="h-2.5 w-2.5 rounded-full bg-iris/50" />
           </span>
-          <span className="mx-auto flex items-center gap-2 rounded-full bg-white/5 px-4 py-1 text-xs text-mist">
-            <span className="h-1.5 w-1.5 rounded-full bg-volt" />
+          <span className="mx-auto flex items-center gap-2 rounded-full bg-[#ffffff]/5 px-4 py-1 text-xs text-[#9a9a92]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
             app.immediateai.com/dashboard
           </span>
           <span className="w-12" />
@@ -52,33 +52,33 @@ export default function DashboardMock() {
 
         <div className="grid grid-cols-1 md:grid-cols-[52px_1fr_250px]">
           {/* Sidebar */}
-          <div className="hidden flex-col items-center gap-6 border-r border-white/8 py-5 md:flex">
+          <div className="hidden flex-col items-center gap-6 border-r border-[#ffffff]/8 py-5 md:flex">
             <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
               <path d="M36 10 L14 38 H29 L26 54 L50 25 H34 Z" fill="#FFB806" />
             </svg>
-            <span className="flex flex-col items-center gap-1.5 text-mist" aria-hidden="true">
-              <span className="h-4 w-4 rounded-sm border border-volt/60 bg-volt/15" />
-              <span className="text-[8px] font-semibold uppercase tracking-widest text-volt">Dash</span>
+            <span className="flex flex-col items-center gap-1.5 text-[#9a9a92]" aria-hidden="true">
+              <span className="h-4 w-4 rounded-sm border border-[#ffb806]/60 bg-[#ffb806]/15" />
+              <span className="text-[8px] font-semibold uppercase tracking-widest text-[#ffb806]">Dash</span>
             </span>
-            <span className="text-[10px] text-mist/50" aria-hidden="true">▤</span>
-            <span className="text-[10px] text-mist/50" aria-hidden="true">◔</span>
-            <span className="text-[10px] text-mist/50" aria-hidden="true">⚡</span>
-            <span className="text-[10px] text-mist/50" aria-hidden="true">◎</span>
-            <span className="text-[10px] text-mist/50" aria-hidden="true">⚙</span>
+            <span className="text-[10px] text-[#9a9a92]/50" aria-hidden="true">▤</span>
+            <span className="text-[10px] text-[#9a9a92]/50" aria-hidden="true">◔</span>
+            <span className="text-[10px] text-[#9a9a92]/50" aria-hidden="true">⚡</span>
+            <span className="text-[10px] text-[#9a9a92]/50" aria-hidden="true">◎</span>
+            <span className="text-[10px] text-[#9a9a92]/50" aria-hidden="true">⚙</span>
           </div>
 
           {/* Main area */}
           <div className="p-5 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-display text-lg font-medium text-paper md:text-xl">
+                <p className="font-display text-lg font-medium text-[#f1efe7] md:text-xl">
                   BTC / USD
                 </p>
-                <p className="mt-0.5 text-xs text-mist">
-                  <span className="text-sm font-semibold text-paper tabular-nums">
+                <p className="mt-0.5 text-xs text-[#9a9a92]">
+                  <span className="text-sm font-semibold text-[#f1efe7] tabular-nums">
                     97,482.30
                   </span>{" "}
-                  <span className="font-semibold text-volt tabular-nums">
+                  <span className="font-semibold text-[#ffb806] tabular-nums">
                     +2.4%
                   </span>
                 </p>
@@ -89,8 +89,8 @@ export default function DashboardMock() {
                     key={t}
                     className={`rounded-full px-3 py-1 ${
                       i === 2
-                        ? "bg-volt/15 text-volt"
-                        : "text-mist/70"
+                        ? "bg-[#ffb806]/15 text-[#ffb806]"
+                        : "text-[#9a9a92]/70"
                     }`}
                   >
                     {t}
@@ -161,10 +161,10 @@ export default function DashboardMock() {
               />
             </svg>
 
-            <div className="mt-4 grid grid-cols-2 divide-x divide-white/8 border-t border-white/8 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 divide-x divide-[rgba(255,255,255,0.08)] border-t border-[#ffffff]/8 sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label} className="px-4 py-3 first:pl-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mist/70">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9a9a92]/70">
                     {s.label}
                   </p>
                   <p
@@ -178,16 +178,16 @@ export default function DashboardMock() {
           </div>
 
           {/* Signals panel */}
-          <div className="hidden border-l border-white/8 p-5 md:block">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-mist">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-volt" />
+          <div className="hidden border-l border-[#ffffff]/8 p-5 md:block">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9a9a92]">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
               AI Signals
             </p>
             <div className="mt-3">
               {SIGNALS.map((s) => (
                 <div
                   key={s.market + s.text}
-                  className="border-b border-white/8 py-3 last:border-b-0"
+                  className="border-b border-[#ffffff]/8 py-3 last:border-b-0"
                 >
                   <p className="flex items-center gap-2">
                     <span
@@ -195,21 +195,21 @@ export default function DashboardMock() {
                     >
                       {s.tag}
                     </span>
-                    <span className="text-[11px] font-semibold text-paper/90">
+                    <span className="text-[11px] font-semibold text-[#f1efe7]/90">
                       {s.market}
                     </span>
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-mist">
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#9a9a92]">
                     {s.text}
                   </p>
                 </div>
               ))}
             </div>
-            <div className="mt-4 border-l-2 border-volt pl-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-volt">
+            <div className="mt-4 border-l-2 border-[#ffb806] pl-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ffb806]">
                 AI Analysis
               </p>
-              <p className="mt-1.5 font-serif text-[12px] leading-relaxed text-paper/85">
+              <p className="mt-1.5 font-serif text-[12px] leading-relaxed text-[#f1efe7]/85">
                 Momentum improving on the 1H. Watch the 97,600 level.
               </p>
             </div>

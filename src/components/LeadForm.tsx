@@ -40,14 +40,12 @@ function collectUtm() {
 }
 
 type Props = {
-  onLight?: boolean;
   panel?: boolean;
   formName?: string;
   submitLabel?: string;
 };
 
 export default function LeadForm({
-  onLight = false,
   panel = false,
   formName = "lead-form",
   submitLabel = "Create Free Account",
@@ -224,22 +222,17 @@ export default function LeadForm({
     }
   };
 
-  const inputBase = onLight
-    ? "w-full border-b bg-transparent py-3 text-base text-ink placeholder:text-ink/40 transition-colors focus:outline-none"
-    : "w-full border-b bg-transparent py-3 text-base text-paper placeholder:text-mist/40 transition-colors focus:outline-none";
-  const inputBorder = onLight
-    ? "border-ink/25 focus:border-ink"
-    : "border-white/15 focus:border-volt";
-  const labelCls = onLight
-    ? "text-xs font-semibold uppercase tracking-[0.2em] text-ink/60"
-    : "text-xs font-semibold uppercase tracking-[0.2em] text-mist";
-  const errCls = onLight ? "text-coral" : "text-coral";
+  const inputBase =
+    "w-full border-b bg-transparent py-3 text-base text-paper placeholder:text-mist/40 transition-colors focus:outline-none";
+  const inputBorder = "border-white/15 focus:border-volt";
+  const labelCls = "text-xs font-semibold uppercase tracking-[0.2em] text-mist";
+  const errCls = "text-coral";
 
   return (
     <div
       className={
         panel
-          ? "rounded-2xl border border-white/10 bg-[#12151c] p-7 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.75)] md:p-9"
+          ? "rounded-2xl border border-black/10 bg-white p-7 shadow-[0_24px_70px_-28px_rgba(20,21,26,0.28)] md:p-9"
           : ""
       }
     >
@@ -320,7 +313,7 @@ export default function LeadForm({
         <label htmlFor={`${formName}-phone`} className={labelCls}>
           Phone Number <span className={errCls}>*</span>
         </label>
-        <div className={onLight ? "iti-light mt-3" : "iti-dark mt-3"}>
+        <div className="iti-dark mt-3">
           <input
             ref={phoneRef}
             id={`${formName}-phone`}
@@ -373,7 +366,7 @@ export default function LeadForm({
           />
           <label
             htmlFor={`${formName}-privacy`}
-            className={`text-sm leading-relaxed ${onLight ? "text-ink/70" : "text-mist"}`}
+            className="text-sm leading-relaxed text-mist"
           >
             I agree to the{" "}
             <Link href="/privacy-policy" className="underline">

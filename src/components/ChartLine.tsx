@@ -51,12 +51,12 @@ export default function ChartLine({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id={`cl-stroke-${uid}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffd97a" />
-          <stop offset="1" stopColor="#FFB806" />
+          <stop offset="0" stopColor="#d97706" />
+          <stop offset="1" stopColor="#a8760a" />
         </linearGradient>
         <linearGradient id={`cl-fill-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFB806" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#FFB806" stopOpacity="0" />
+          <stop offset="0" stopColor="#a8760a" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#a8760a" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -67,7 +67,7 @@ export default function ChartLine({ className = "" }: { className?: string }) {
           y1={y}
           x2="1200"
           y2={y}
-          stroke="rgba(255,255,255,0.05)"
+          stroke="rgba(16,17,19,0.06)"
           strokeDasharray="4 10"
         />
       ))}
@@ -76,7 +76,7 @@ export default function ChartLine({ className = "" }: { className?: string }) {
         y1="0"
         x2="300"
         y2="340"
-        stroke="rgba(255,255,255,0.05)"
+        stroke="rgba(16,17,19,0.06)"
         strokeDasharray="4 10"
       />
       <line
@@ -84,7 +84,7 @@ export default function ChartLine({ className = "" }: { className?: string }) {
         y1="0"
         x2="900"
         y2="340"
-        stroke="rgba(255,255,255,0.05)"
+        stroke="rgba(16,17,19,0.06)"
         strokeDasharray="4 10"
       />
 
@@ -106,7 +106,7 @@ export default function ChartLine({ className = "" }: { className?: string }) {
         cx="1180"
         cy="90"
         r="7"
-        fill="#FFB806"
+        fill="#a8760a"
         className="pulse-dot"
       />
     </svg>

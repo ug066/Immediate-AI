@@ -78,7 +78,7 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
       <polyline
         points={coords}
         fill="none"
-        stroke={up ? "#FFB806" : "#FF6B5E"}
+        stroke={up ? "#a8760a" : "#d63c31"}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
