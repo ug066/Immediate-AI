@@ -776,9 +776,10 @@ export default function Home() {
       {/* 11. CTA */}
       <CTASection
         id="cta"
+        label="Join Immediate AI"
         title="Your Next Trade Starts With A Plan"
         sub="Create a free account, explore the platform and see if Immediate AI fits the way you trade."
-        primary={{ label: "Start Trading Now", href: "/ai-trading-platform" }}
+        primary={{ label: "Open Free Account", href: "/#get-started" }}
         secondary={{
           label: "Learn Chart Analysis",
           href: "/ai-trading-chart-analysis",

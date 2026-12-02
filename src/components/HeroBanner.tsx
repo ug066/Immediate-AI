@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-const TICKER = [
-  { m: "BTC USD", p: "97,482.30", c: "+2.4%", up: true },
-  { m: "ETH USD", p: "3,412.80", c: "+1.8%", up: true },
-  { m: "EUR USD", p: "1.0842", c: "+0.2%", up: true },
-  { m: "GBP USD", p: "1.2708", c: "-0.1%", up: false },
-  { m: "GOLD", p: "2,745.60", c: "+0.6%", up: true },
-  { m: "NASDAQ 100", p: "21,904.10", c: "+0.7%", up: true },
+const TERMS = [
+  "AI Market Analysis",
+  "AI Chart Analysis",
+  "AI Trading Signals",
+  "Paper Trading Simulator",
+  "Strategy Builder",
+  "Risk Management",
+  "Backtesting",
 ];
 
 export default function HeroBanner() {
@@ -54,11 +55,11 @@ export default function HeroBanner() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link href="/ai-trading-platform" className="btn btn-volt btn-sm">
-              Start Trading Now{" "}
+              Explore The Platform{" "}
               <span className="arr" aria-hidden="true">→</span>
             </Link>
             <span className="text-xs text-[#8a8880]">
-              Free paper trading included
+              Signals come with reasons. Never promises.
             </span>
           </div>
         </div>
@@ -72,24 +73,20 @@ export default function HeroBanner() {
           </span>
         </div>
 
-        {/* bottom ticker strip */}
+        {/* bottom feature strip */}
         <div className="absolute inset-x-0 bottom-0 border-t border-[#ffffff]/10 bg-[#0a0c15]/85 px-6 py-2.5 backdrop-blur-sm md:px-10">
-          <div className="flex items-center gap-7 overflow-hidden whitespace-nowrap text-[11px]">
+          <div className="flex items-center gap-8 overflow-hidden whitespace-nowrap text-[11px]">
             <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.2em] text-[#8a8880]">
               <span className="pulse-dot h-1 w-1 rounded-full bg-[#ffb806]" />
-              Markets
+              Platform
             </span>
-            {TICKER.map((t) => (
-              <span key={t.m} className="flex items-center gap-2">
-                <span className="font-semibold text-[#c9c7bf]">{t.m}</span>
-                <span className="text-[#8a8880] tabular-nums">{t.p}</span>
-                <span
-                  className={`font-semibold tabular-nums ${
-                    t.up ? "text-[#ffb806]" : "text-[#ff6b5e]"
-                  }`}
-                >
-                  {t.c}
-                </span>
+            {TERMS.map((t) => (
+              <span
+                key={t}
+                className="flex items-center gap-8 font-semibold text-[#c9c7bf]"
+              >
+                {t}
+                <span className="h-1 w-1 rounded-full bg-[#ffffff]/20" />
               </span>
             ))}
           </div>
