@@ -15,7 +15,7 @@ const CANDLES = [
 export default function Candles({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 420 260"
+      viewBox="0 0 420 280"
       className={`w-full ${className}`}
       role="img"
       aria-label="Decorative candlestick chart"

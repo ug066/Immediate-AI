@@ -93,18 +93,16 @@ export default function AITradingChartAnalysisPage() {
 
       <section className="border-t border-white/5">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-4">
+          <div>
             <Reveal>
               <p className="label">The Basics</p>
             </Reveal>
-          </div>
-          <div className="lg:col-span-8">
-            <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <Reveal delay={80}>
+              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
                 What Is AI Trading Chart Analysis?
               </h2>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={150}>
               <p className="mt-8 text-lg leading-relaxed text-mist">
                 Chart analysis means reading price patterns, trends, levels and
                 indicators to understand what a market has been doing. Most
@@ -113,7 +111,7 @@ export default function AITradingChartAnalysisPage() {
                 language.
               </p>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal delay={220}>
               <p className="mt-6 text-lg leading-relaxed text-mist">
                 You still make every decision. The analyzer just makes sure you
                 never look at a chart without knowing where the key levels and
@@ -121,12 +119,22 @@ export default function AITradingChartAnalysisPage() {
               </p>
             </Reveal>
           </div>
+          <div>
+            <Reveal delay={120}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/immediateai-img06.avif"
+                alt="AI trading chart analysis in action"
+                className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="border-t border-white/5 bg-coal">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-2 lg:px-10">
-          <div>
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-5">
             <Reveal>
               <p className="label">How It Works</p>
               <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
@@ -152,8 +160,8 @@ export default function AITradingChartAnalysisPage() {
               <div className="border-t border-white/8" />
             </div>
           </div>
-          <div className="flex items-center">
-            <Reveal delay={150}>
+          <div className="flex items-center lg:col-span-7">
+            <Reveal delay={150} className="w-full">
               <Candles />
             </Reveal>
           </div>
