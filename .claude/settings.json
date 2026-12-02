@@ -13,7 +13,10 @@
       "Bash(node -e \"const fs=require\\('fs'\\);console.log\\('file exists:',fs.existsSync\\('public/immediateai-img01.jpg'\\)\\)\")",
       "Bash(find \"c:/Users/Usama Gilani/Desktop\" \"c:/Users/Usama Gilani/Downloads\" -maxdepth 3 -iname \"*img03*\" 2>/dev/null; find \"c:/Users/Usama Gilani/Desktop/ImmediateAI\" -iname \"*.avif\" 2>/dev/null | head -5)",
       "Read(//c/Users/Usama Gilani/Desktop/**)",
-      "Bash(curl -s https://immediateai.cc/ai-trading-platform)"
+      "Bash(curl -s https://immediateai.cc/ai-trading-platform)",
+      "Bash(curl -s -o /dev/null -w \"Page: %{http_code}\\\\n\" http://localhost:3000/ai-trading-platform)",
+      "Bash(curl -s http://localhost:3000/ai-trading-platform)",
+      "Bash(curl -s -o /dev/null -w \"Live: %{http_code}\\\\n\" https://immediateai.cc/ai-trading-platform)"
     ]
   }
 }

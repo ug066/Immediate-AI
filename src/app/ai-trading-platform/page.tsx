@@ -175,8 +175,8 @@ export default function AITradingPlatformPage() {
       </section>
 
       <section className="border-t border-white/5 bg-coal">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-2 lg:px-10">
-          <div>
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-5">
             <Reveal>
               <p className="label">How It Works</p>
               <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
@@ -202,8 +202,8 @@ export default function AITradingPlatformPage() {
               <div className="border-t border-white/8" />
             </div>
           </div>
-          <div className="flex items-end">
-            <Reveal delay={150}>
+          <div className="flex items-center lg:col-span-7">
+            <Reveal delay={150} className="w-full">
               <ChartLine />
             </Reveal>
           </div>
