@@ -78,7 +78,7 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
       <polyline
         points={coords}
         fill="none"
-        stroke={up ? "#a8760a" : "#d63c31"}
+        stroke={up ? "#ffb806" : "#ff6b5e"}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -93,41 +93,41 @@ export default function MarketTable() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-white/8">
-              <th className="py-4 pr-6 text-sm font-medium text-mist">
+            <tr className="border-b border-[#ffffff]/10">
+              <th className="py-4 pr-6 text-sm font-medium text-[#8a8880]">
                 Market
               </th>
-              <th className="py-4 pr-6 text-sm font-medium text-mist">
+              <th className="py-4 pr-6 text-sm font-medium text-[#8a8880]">
                 Last Price
               </th>
-              <th className="py-4 pr-6 text-sm font-medium text-mist">
+              <th className="py-4 pr-6 text-sm font-medium text-[#8a8880]">
                 24h Change
               </th>
-              <th className="py-4 text-sm font-medium text-mist">Trend</th>
+              <th className="py-4 text-sm font-medium text-[#8a8880]">Trend</th>
             </tr>
           </thead>
           <tbody>
             {MARKETS.map((m) => (
               <tr
                 key={m.name}
-                className="border-b border-white/8 transition-colors hover:bg-white/[0.02]"
+                className="border-b border-[#ffffff]/10 transition-colors hover:bg-[#ffffff]/[0.03]"
               >
                 <td className="py-4 pr-6">
-                  <span className="flex items-center gap-3 font-display text-base font-medium text-paper/90">
+                  <span className="flex items-center gap-3 font-display text-base font-medium text-[#e8e6df]">
                     <span
                       className={`pulse-dot h-1.5 w-1.5 rounded-full ${
-                        m.up ? "bg-volt" : "bg-coral"
+                        m.up ? "bg-[#ffb806]" : "bg-[#ff6b5e]"
                       }`}
                     />
                     {m.name}
                   </span>
                 </td>
-                <td className="py-4 pr-6 text-base text-paper/90 tabular-nums">
+                <td className="py-4 pr-6 text-base text-[#f1efe7] tabular-nums">
                   {m.price}
                 </td>
                 <td
                   className={`py-4 pr-6 text-base font-medium tabular-nums ${
-                    m.up ? "text-volt" : "text-coral"
+                    m.up ? "text-[#ffb806]" : "text-[#ff6b5e]"
                   }`}
                 >
                   {m.change}
@@ -140,7 +140,7 @@ export default function MarketTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-6 text-sm leading-relaxed text-mist/70">
+      <p className="mt-6 text-sm leading-relaxed text-[#8a8880]">
         Sample data shown for demonstration. Figures are for display only and
         are not live market quotes.
       </p>

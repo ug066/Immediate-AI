@@ -597,18 +597,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. LIVE MARKET DATA: full width table with sparklines */}
-      <section id="markets" className="border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+      {/* 6. LIVE MARKET DATA: dark band with sparkline table */}
+      <section
+        id="markets"
+        className="relative overflow-hidden border-t border-[#ffffff]/10 bg-[#0c0e12]"
+      >
+        <div
+          className="absolute -left-32 top-1/2 h-[360px] w-[360px] -translate-y-1/2 rounded-full bg-[#ffb806]/8 blur-[130px]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
-              <p className="label">Live Market Data</p>
-              <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+              <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-[#ffb806]">
+                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
+                Live Market Data
+              </p>
+              <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight text-[#ffffff] md:text-5xl">
                 The Markets You Follow, In One View
               </h2>
             </Reveal>
             <Reveal delay={120}>
-              <p className="max-w-sm leading-relaxed text-mist">
+              <p className="max-w-sm leading-relaxed text-[#b9b7ae]">
                 Track the assets that matter to you. AI analysis works on top
                 of this data so every read starts from the same clear view.
               </p>
