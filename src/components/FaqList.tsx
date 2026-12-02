@@ -1,10 +1,13 @@
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { faqLd } from "@/lib/seo";
 
 type Item = { q: string; a: string };
 
 export default function FaqList({ items }: { items: Item[] }) {
   return (
     <div className="max-w-4xl">
+      <JsonLd data={faqLd(items)} />
       {items.map((f, i) => (
         <Reveal key={f.q} delay={i * 60}>
           <details className="group border-t border-white/8">
