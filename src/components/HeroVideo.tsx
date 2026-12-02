@@ -25,7 +25,7 @@ export default function HeroVideo() {
       <video
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
-        src="https://videos.pexels.com/video-files/7578623/7578623-hd_2048_1080_25fps.mp4"
+        src="/videos/hero.mp4"
         autoPlay
         muted
         loop
