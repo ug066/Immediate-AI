@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
@@ -44,6 +45,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "3WZAqf4b8tbKli5IVC2_B0gkxgyOHcln0BeBOet0-uM",
+  },
   openGraph: {
     title: "Immediate AI | AI Trading Platform",
     description: DEFAULT_DESCRIPTION,
@@ -72,6 +76,7 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} bg-ink text-paper font-body antialiased`}
       >
+        <GoogleTagManager gtmId="GTM-T68JMLDD" />
         <SiteNav />
         <main>{children}</main>
         <SiteFooter />
