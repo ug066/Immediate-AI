@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
-import DashboardMock from "@/components/DashboardMock";
+import HeroBanner from "@/components/HeroBanner";
 import MarketTicker from "@/components/MarketTicker";
 import MarketTable from "@/components/MarketTable";
 import FaqList from "@/components/FaqList";
@@ -346,9 +346,9 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="relative mx-auto mt-16 w-full max-w-7xl px-6 md:mt-20 lg:px-10">
+        <div className="relative mx-auto mt-14 w-full max-w-7xl px-6 md:mt-16 lg:px-10">
           <Reveal delay={300}>
-            <DashboardMock />
+            <HeroBanner />
           </Reveal>
         </div>
       </section>

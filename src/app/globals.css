@@ -104,7 +104,7 @@ summary:focus-visible {
 }
 .btn-volt {
   background: var(--color-volt);
-  color: #101114;
+  color: #ffffff;
 }
 .btn-volt:hover {
   transform: translateY(-2px);

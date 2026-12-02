@@ -35,10 +35,8 @@ export default function SiteNav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled || open
-            ? "border-b border-white/5 bg-ink/85 backdrop-blur-md"
-            : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 border-b border-[#ffffff]/10 bg-[#0d0f14]/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? "shadow-lg shadow-black/30" : ""
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -63,8 +61,8 @@ export default function SiteNav() {
                 href={l.href}
                 className={`text-sm transition-colors ${
                   pathname === l.href
-                    ? "text-paper"
-                    : "text-mist hover:text-paper"
+                    ? "text-[#ffffff]"
+                    : "text-[#b9b7ae] hover:text-[#ffffff]"
                 }`}
               >
                 {l.label}
@@ -79,12 +77,12 @@ export default function SiteNav() {
             className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
             <span
-              className={`h-[2px] w-6 bg-paper transition-transform duration-300 ${
+              className={`h-[2px] w-6 bg-[#e8e6df] transition-transform duration-300 ${
                 open ? "translate-y-[4px] rotate-45" : ""
               }`}
             />
             <span
-              className={`h-[2px] w-6 bg-paper transition-transform duration-300 ${
+              className={`h-[2px] w-6 bg-[#e8e6df] transition-transform duration-300 ${
                 open ? "-translate-y-[4px] -rotate-45" : ""
               }`}
             />
@@ -93,23 +91,23 @@ export default function SiteNav() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-ink px-8 pt-[76px] lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#0d0f14] px-8 pt-[76px] lg:hidden">
           <nav className="flex flex-col">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-white/8 py-5 font-display text-3xl font-medium"
+                className="flex items-center justify-between border-b border-[#ffffff]/10 py-5 font-display text-3xl font-medium text-[#e8e6df]"
               >
                 {l.label}
-                <span className="text-2xl text-volt" aria-hidden="true">
+                <span className="text-2xl text-[#ffb806]" aria-hidden="true">
                   →
                 </span>
               </Link>
             ))}
           </nav>
-          <p className="mt-10 text-center text-sm text-mist">
+          <p className="mt-10 text-center text-sm text-[#8a8880]">
             AI trading platform for global traders
           </p>
         </div>

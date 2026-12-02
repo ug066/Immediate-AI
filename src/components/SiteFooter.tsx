@@ -30,7 +30,7 @@ const COLUMNS = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-white/5">
+    <footer className="border-t border-[#ffffff]/10 bg-[#0c0e12]">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -40,11 +40,11 @@ export default function SiteFooter() {
               alt="Immediate AI"
               className="h-10 w-auto"
             />
-            <p className="mt-6 max-w-sm leading-relaxed text-mist">
+            <p className="mt-6 max-w-sm leading-relaxed text-[#b9b7ae]">
               An AI trading platform that reads markets, explains charts and
               tests your ideas. Built for traders who want a plan, not a guess.
             </p>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist/70">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#8a8880]">
               Immediate AI is an analysis and research platform. Nothing on
               this site is financial advice. Trading carries risk. Always do
               your own research.
@@ -53,7 +53,7 @@ export default function SiteFooter() {
 
           {COLUMNS.map((col) => (
             <div key={col.title} className="lg:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-mist">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8a8880]">
                 {col.title}
               </p>
               <ul className="mt-6 space-y-4">
@@ -61,7 +61,7 @@ export default function SiteFooter() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-sm text-paper/80 transition-colors hover:text-volt"
+                      className="text-sm text-[#d8d6cf] transition-colors hover:text-[#ffb806]"
                     >
                       {l.label}
                     </Link>
@@ -72,35 +72,35 @@ export default function SiteFooter() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/5 py-8 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-mist/70">
+        <div className="flex flex-col gap-4 border-t border-[#ffffff]/10 py-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-[#8a8880]">
             © 2026 Immediate AI. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-6 text-sm text-mist/70">
+          <div className="flex flex-wrap gap-6 text-sm text-[#8a8880]">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-volt"
+              className="transition-colors hover:text-[#ffb806]"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="transition-colors hover:text-volt"
+              className="transition-colors hover:text-[#ffb806]"
             >
               Terms And Conditions
             </Link>
             <Link
               href="/risk-disclaimer"
-              className="transition-colors hover:text-volt"
+              className="transition-colors hover:text-[#ffb806]"
             >
               Risk Disclaimer
             </Link>
           </div>
         </div>
 
-        <div className="overflow-hidden border-t border-white/5 pb-10 pt-14">
+        <div className="overflow-hidden border-t border-[#ffffff]/10 pb-10 pt-14">
           <p
-            className="select-none bg-gradient-to-b from-white/12 to-white/0 bg-clip-text text-center font-display text-[clamp(3rem,13vw,11rem)] font-semibold leading-none tracking-tight text-transparent"
+            className="select-none bg-gradient-to-b from-[#ffffff]/12 to-[#ffffff]/0 bg-clip-text text-center font-display text-[clamp(3rem,13vw,11rem)] font-semibold leading-none tracking-tight text-transparent"
             aria-hidden="true"
           >
             Immediate AI
