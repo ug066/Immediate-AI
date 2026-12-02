@@ -36,9 +36,9 @@ export default function SiteNav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
-          scrolled || open
-            ? "border-[#ffffff]/10 bg-[#0d0f14]/95 shadow-lg shadow-black/30 backdrop-blur-md"
-            : "border-transparent bg-transparent"
+          pathname === "/" && !scrolled && !open
+            ? "border-transparent bg-transparent"
+            : "border-[#ffffff]/10 bg-[#0d0f14]/95 shadow-lg shadow-black/30 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-6 lg:px-10">
