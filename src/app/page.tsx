@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
-import HeroBanner from "@/components/HeroBanner";
 import HeroVideo from "@/components/HeroVideo";
 import MarketTicker from "@/components/MarketTicker";
 import MarketTable from "@/components/MarketTable";
@@ -303,29 +302,25 @@ function SecurityIcon({ name }: { name: string }) {
 export default function Home() {
   return (
     <>
-      {/* 1. HERO: centered type + dashboard screen */}
-      <section className="relative my-[50px] flex min-h-svh flex-col justify-center overflow-hidden pt-[76px]">
-        <div
-          className="absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-volt/10 blur-[140px]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute bottom-0 right-[-160px] h-[360px] w-[360px] rounded-full bg-iris/10 blur-[120px]"
-          aria-hidden="true"
-        />
+      {/* 1. HERO: full screen video background with text on top */}
+      <section className="relative flex min-h-svh flex-col justify-center overflow-hidden">
+        <HeroVideo />
 
-        <div className="relative mx-auto w-full max-w-7xl px-6 text-center lg:px-10">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pt-[76px] text-center lg:px-10">
           <Reveal>
-            <p className="label">Immediate AI · AI Trading Platform</p>
+            <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-[#ffb806]">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
+              Immediate AI · AI Trading Platform
+            </p>
           </Reveal>
           <Reveal delay={80}>
-            <h1 className="mx-auto mt-7 max-w-5xl font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight">
-              <span className="text-volt">Immediate AI</span> Turns Market
+            <h1 className="mx-auto mt-7 max-w-5xl font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight text-[#ffffff]">
+              <span className="text-[#ffb806]">Immediate AI</span> Turns Market
               Noise Into A Clear Trading Plan
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-[#c9c7bf] md:text-xl">
               Read markets in plain language, test ideas with zero risk and
               follow signals that explain themselves. You make every call. Our
               AI does the heavy reading.
@@ -337,24 +332,16 @@ export default function Home() {
                 Start Trading Now{" "}
                 <span className="arr" aria-hidden="true">→</span>
               </Link>
-              <Link href="/#get-started" className="btn btn-ghost">
+              <Link href="/#get-started" className="btn btn-ghost-light">
                 Try Paper Trading Free
               </Link>
             </div>
-            <p className="mt-6 text-sm text-mist/80">
+            <p className="mt-6 text-sm text-[#8a8880]">
               Free paper trading account included. No credit card. No rush.
             </p>
           </Reveal>
         </div>
-
-        <div className="relative mx-auto mt-14 w-full max-w-7xl px-6 md:mt-16 lg:px-10">
-          <Reveal delay={300}>
-            <HeroBanner />
-          </Reveal>
-        </div>
       </section>
-
-      <HeroVideo />
 
       <MarketTicker />
 

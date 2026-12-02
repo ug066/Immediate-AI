@@ -114,6 +114,15 @@ summary:focus-visible {
   border: 1px solid rgba(16, 17, 19, 0.3);
   color: var(--color-paper);
 }
+.btn-ghost-light {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.btn-ghost-light:hover {
+  border-color: #ffb806;
+  color: #ffb806;
+  transform: translateY(-2px);
+}
 .btn-ghost:hover {
   border-color: var(--color-volt);
   color: var(--color-volt);
