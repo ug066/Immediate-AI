@@ -406,13 +406,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* GLOBE BANNER: centered between what is and features */}
-      <section className="mx-auto max-w-7xl px-6 lg:px-10">
-        <Reveal>
-          <HeroBanner />
-        </Reveal>
-      </section>
-
       {/* 3. FEATURES: zigzag rows */}
       <section id="features" className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
@@ -528,6 +521,13 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* GLOBE BANNER: between how it works and get started */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal>
+          <HeroBanner />
+        </Reveal>
       </section>
 
       {/* 5. GET STARTED: dark band with white text and form */}
