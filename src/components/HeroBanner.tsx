@@ -26,13 +26,13 @@ const TICKER = [
 
 export default function HeroBanner() {
   return (
-    <div className="relative mx-auto w-full max-w-7xl">
+    <div className="relative mx-auto my-[30px] w-full max-w-7xl">
       <div
         className="absolute -top-10 left-1/2 h-64 w-[720px] -translate-x-1/2 rounded-full bg-[#a8760a]/10 blur-[120px]"
         aria-hidden="true"
       />
 
-      <div className="relative h-[300px] overflow-hidden rounded-2xl border border-[#ffffff]/10 bg-gradient-to-br from-[#151b2e] via-[#0e1220] to-[#0a0c15] shadow-[0_40px_100px_-30px_rgba(10,12,20,0.55)] md:h-[340px]">
+      <div className="relative h-[300px] overflow-hidden rounded-2xl border border-[#ffffff]/10 bg-gradient-to-br from-[#151b2e] via-[#0e1220] to-[#0a0c15] p-[30px] shadow-[0_40px_100px_-30px_rgba(10,12,20,0.55)] md:h-[340px]">
         {/* grid texture */}
         <div
           className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:56px_56px]"
@@ -116,7 +116,7 @@ export default function HeroBanner() {
         </svg>
 
         {/* banner text */}
-        <div className="relative flex h-full flex-col justify-center px-8 md:px-14">
+        <div className="relative flex h-full flex-col justify-center">
           <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-[#ffb806]">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
             Immediate AI · AI Trading

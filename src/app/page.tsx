@@ -303,7 +303,7 @@ export default function Home() {
   return (
     <>
       {/* 1. HERO: centered type + dashboard screen */}
-      <section className="relative flex min-h-svh flex-col justify-center overflow-hidden pt-[76px]">
+      <section className="relative my-[50px] flex min-h-svh flex-col justify-center overflow-hidden pt-[76px]">
         <div
           className="absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-volt/10 blur-[140px]"
           aria-hidden="true"
