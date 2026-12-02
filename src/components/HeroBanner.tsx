@@ -1,15 +1,17 @@
 import Link from "next/link";
 
-const MAP_DOTS = Array.from({ length: 46 }, (_, i) => {
-  const x = (i * 137 + 40) % 600;
-  const y = ((i * 89 + 25) % 300) + 20;
+const SPHERE_DOTS = Array.from({ length: 18 }, (_, i) => {
+  const phi = Math.acos(1 - (2 * (i + 0.5)) / 18);
+  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  const x = 260 + 130 * Math.sin(phi) * Math.cos(theta);
+  const y = 190 + 130 * Math.sin(phi) * Math.sin(theta) * 0.62;
   return [x, y] as const;
 });
 
-const LINE_POINTS: Array<readonly [number, number]> = [
-  [230, 192],
-  [450, 130],
-  [590, 66],
+const ARCS: Array<readonly [number, number, number, number]> = [
+  [330, 148, 396, 216],
+  [300, 224, 372, 258],
+  [366, 172, 322, 96],
 ];
 
 const TICKER = [
@@ -45,74 +47,136 @@ export default function HeroBanner() {
           aria-hidden="true"
         />
 
-        {/* glowing market line with world map dots */}
+        {/* glowing globe with trading connections */}
         <svg
-          viewBox="0 0 600 340"
+          viewBox="0 0 520 380"
           preserveAspectRatio="xMidYMid meet"
-          className="absolute right-0 top-0 h-full w-auto max-w-[58%] opacity-95"
+          className="absolute right-0 top-0 h-full w-auto max-w-[56%]"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="hb-line" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#d97706" />
-              <stop offset="1" stopColor="#ffb806" />
-            </linearGradient>
-            <linearGradient id="hb-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffb806" stopOpacity="0.14" />
-              <stop offset="1" stopColor="#ffb806" stopOpacity="0" />
-            </linearGradient>
-            <filter id="hb-glow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="7" />
-            </filter>
+            <radialGradient id="hb-globe" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stopColor="#202a47" />
+              <stop offset="55%" stopColor="#131a2e" />
+              <stop offset="100%" stopColor="#0d1120" />
+            </radialGradient>
+            <radialGradient id="hb-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stopColor="#ffb806" stopOpacity="0.20" />
+              <stop offset="100%" stopColor="#ffb806" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
-          {/* dotted world map */}
-          {MAP_DOTS.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="2" fill="#ffffff" opacity="0.14" />
-          ))}
+          {/* halo glow */}
+          <circle cx="260" cy="190" r="185" fill="url(#hb-halo)" />
 
-          {[100, 220].map((y) => (
-            <line
-              key={y}
-              x1="0"
-              y1={y}
-              x2="600"
-              y2={y}
-              stroke="rgba(255,255,255,0.05)"
-              strokeDasharray="4 10"
+          {/* orbit ring */}
+          <ellipse
+            cx="260"
+            cy="190"
+            rx="176"
+            ry="64"
+            transform="rotate(-16 260 190)"
+            fill="none"
+            stroke="#ffb806"
+            strokeOpacity="0.28"
+            strokeWidth="1"
+            strokeDasharray="2 9"
+          />
+          {/* satellite on the orbit */}
+          <circle cx="431" cy="128" r="3" fill="#ffb806" />
+          <circle cx="431" cy="128" r="7" fill="#ffb806" opacity="0.25" />
+
+          {/* sphere */}
+          <circle
+            cx="260"
+            cy="190"
+            r="130"
+            fill="url(#hb-globe)"
+            stroke="#ffb806"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+          />
+
+          {/* latitude lines */}
+          {[104, 134, 164, 194, 224, 254, 280].map((cy) => {
+            const dy = cy - 190;
+            const rx = Math.sqrt(Math.max(130 * 130 - dy * dy, 0));
+            const ry = rx * 0.3;
+            return (
+              <ellipse
+                key={cy}
+                cx="260"
+                cy={cy}
+                rx={rx}
+                ry={ry}
+                fill="none"
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="0.7"
+              />
+            );
+          })}
+
+          {/* longitude lines */}
+          {[200, 230, 260, 290, 320].map((cx) => {
+            const dx = cx - 260;
+            const ry = Math.sqrt(Math.max(130 * 130 - dx * dx, 0));
+            const rx = ry * 0.3;
+            return (
+              <ellipse
+                key={cx}
+                cx={cx}
+                cy="190"
+                rx={rx}
+                ry={ry}
+                fill="none"
+                stroke="rgba(255,255,255,0.06)"
+                strokeWidth="0.7"
+              />
+            );
+          })}
+
+          {/* market dots on the sphere */}
+          {SPHERE_DOTS.map(([x, y], i) => (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r="2.2"
+              fill={x > 300 ? "#ffb806" : "#ffffff"}
+              opacity={x > 260 ? 0.8 : 0.25}
             />
           ))}
 
-          {/* area fill */}
-          <path
-            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66 L 590 340 L 20 340 Z"
-            fill="url(#hb-area)"
+          {/* connection arcs */}
+          {ARCS.map(([x1, y1, x2, y2], i) => {
+            const mx = (x1 + x2) / 2;
+            const my = (y1 + y2) / 2 - 42;
+            return (
+              <g key={i}>
+                <path
+                  d={`M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`}
+                  fill="none"
+                  stroke={i === 1 ? "#d97706" : "#ffb806"}
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  opacity="0.75"
+                />
+                <circle cx={x1} cy={y1} r="3" fill="#ffb806" />
+                <circle cx={x2} cy={y2} r="3" fill="#ffb806" />
+              </g>
+            );
+          })}
+
+          {/* top light highlight */}
+          <ellipse
+            cx="232"
+            cy="128"
+            rx="72"
+            ry="40"
+            transform="rotate(-22 232 128)"
+            fill="#ffffff"
+            opacity="0.05"
           />
-          {/* glow stroke */}
-          <path
-            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66"
-            fill="none"
-            stroke="#ffb806"
-            strokeWidth="6"
-            strokeLinecap="round"
-            opacity="0.35"
-            filter="url(#hb-glow)"
-          />
-          {/* main line */}
-          <path
-            d="M 20 252 C 100 244, 160 206, 230 192 S 380 150, 450 130 S 560 78, 590 66"
-            fill="none"
-            stroke="url(#hb-line)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {/* pulse points on the line */}
-          {LINE_POINTS.map(([x, y], i) => (
-            <g key={i}>
-              <circle cx={x} cy={y} r="8" fill="#ffb806" opacity="0.25" />
-              <circle cx={x} cy={y} r="3.5" fill="#ffb806" />
-            </g>
-          ))}
         </svg>
 
         {/* banner text */}
