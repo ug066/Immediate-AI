@@ -41,12 +41,14 @@ function collectUtm() {
 
 type Props = {
   panel?: boolean;
+  dark?: boolean;
   formName?: string;
   submitLabel?: string;
 };
 
 export default function LeadForm({
   panel = false,
+  dark = false,
   formName = "lead-form",
   submitLabel = "Create Free Account",
 }: Props) {
@@ -222,181 +224,186 @@ export default function LeadForm({
     }
   };
 
-  const inputBase =
-    "w-full border-b bg-transparent py-3 text-base text-paper placeholder:text-mist/40 transition-colors focus:outline-none";
-  const inputBorder = "border-white/15 focus:border-volt";
-  const labelCls = "text-xs font-semibold uppercase tracking-[0.2em] text-mist";
-  const errCls = "text-coral";
+  const inputBase = dark
+    ? "w-full border-b bg-transparent py-3 text-base text-[#f1efe7] placeholder:text-[#8a8880]/70 transition-colors focus:outline-none"
+    : "w-full border-b bg-transparent py-3 text-base text-paper placeholder:text-mist/40 transition-colors focus:outline-none";
+  const inputBorder = dark
+    ? "border-[#ffffff]/20 focus:border-[#ffb806]"
+    : "border-white/15 focus:border-volt";
+  const labelCls = dark
+    ? "text-xs font-semibold uppercase tracking-[0.2em] text-[#b9b7ae]"
+    : "text-xs font-semibold uppercase tracking-[0.2em] text-mist";
+  const errCls = dark ? "text-[#ff6b5e]" : "text-coral";
+  const checkboxLabelCls = dark
+    ? "text-sm leading-relaxed text-[#b9b7ae]"
+    : "text-sm leading-relaxed text-mist";
 
   return (
     <div
-      className={
+      className={`${dark ? "dark-form" : ""} ${
         panel
-          ? "rounded-2xl border border-black/10 bg-white p-7 shadow-[0_24px_70px_-28px_rgba(20,21,26,0.28)] md:p-9"
+          ? dark
+            ? "rounded-2xl border border-[#ffffff]/10 bg-[#ffffff]/[0.04] p-7 shadow-[0_24px_70px_-28px_rgba(0,0,0,0.6)] md:p-9"
+            : "rounded-2xl border border-black/10 bg-white p-7 shadow-[0_24px_70px_-28px_rgba(20,21,26,0.28)] md:p-9"
           : ""
-      }
+      }`}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-6">
-      <div>
-        <label htmlFor={`${formName}-first`} className={labelCls}>
-          First Name <span className={errCls}>*</span>
-        </label>
-        <input
-          id={`${formName}-first`}
-          name="first_name"
-          type="text"
-          placeholder="John"
-          autoComplete="given-name"
-          value={firstName}
-          onChange={(e) => {
-            setFirstName(e.target.value);
-            clearError("first_name");
-          }}
-          className={`mt-3 ${inputBase} ${
-            errors.first_name ? "border-coral" : inputBorder
-          }`}
-        />
-        {errors.first_name && (
-          <p className="mt-2 text-sm text-coral">{errors.first_name}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${formName}-last`} className={labelCls}>
-          Last Name <span className={errCls}>*</span>
-        </label>
-        <input
-          id={`${formName}-last`}
-          name="last_name"
-          type="text"
-          placeholder="Doe"
-          autoComplete="family-name"
-          value={lastName}
-          onChange={(e) => {
-            setLastName(e.target.value);
-            clearError("last_name");
-          }}
-          className={`mt-3 ${inputBase} ${
-            errors.last_name ? "border-coral" : inputBorder
-          }`}
-        />
-        {errors.last_name && (
-          <p className="mt-2 text-sm text-coral">{errors.last_name}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${formName}-email`} className={labelCls}>
-          Email Address <span className={errCls}>*</span>
-        </label>
-        <input
-          id={`${formName}-email`}
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            clearError("email");
-          }}
-          className={`mt-3 ${inputBase} ${
-            errors.email ? "border-coral" : inputBorder
-          }`}
-        />
-        {errors.email && (
-          <p className="mt-2 text-sm text-coral">{errors.email}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${formName}-phone`} className={labelCls}>
-          Phone Number <span className={errCls}>*</span>
-        </label>
-        <div className="iti-dark mt-3">
+        <div>
+          <label htmlFor={`${formName}-first`} className={labelCls}>
+            First Name <span className={errCls}>*</span>
+          </label>
           <input
-            ref={phoneRef}
-            id={`${formName}-phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            value={phone}
+            id={`${formName}-first`}
+            name="first_name"
+            type="text"
+            placeholder="John"
+            autoComplete="given-name"
+            value={firstName}
             onChange={(e) => {
-              setPhone(e.target.value);
-              clearError("phone");
+              setFirstName(e.target.value);
+              clearError("first_name");
             }}
-            className={`${inputBase} ${
-              errors.phone ? "border-coral" : inputBorder
+            className={`mt-3 ${inputBase} ${
+              errors.first_name ? "border-coral" : inputBorder
             }`}
           />
+          {errors.first_name && (
+            <p className={`mt-2 text-sm ${errCls}`}>{errors.first_name}</p>
+          )}
         </div>
-        {errors.phone && (
-          <p className="mt-2 text-sm text-coral">{errors.phone}</p>
-        )}
-      </div>
 
-      <input
-        type="hidden"
-        name="source_page"
-        value={pathname}
-        readOnly
-      />
-      <input type="hidden" name="form_name" value={formName} readOnly />
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="hidden"
-      />
-
-      <div>
-        <div className="flex items-start gap-3">
-          <input
-            id={`${formName}-privacy`}
-            name="privacy"
-            type="checkbox"
-            checked={agreed}
-            onChange={(e) => {
-              setAgreed(e.target.checked);
-              clearError("privacy");
-            }}
-            className="mt-1 h-4 w-4 shrink-0 accent-volt"
-          />
-          <label
-            htmlFor={`${formName}-privacy`}
-            className="text-sm leading-relaxed text-mist"
-          >
-            I agree to the{" "}
-            <Link href="/privacy-policy" className="underline">
-              Privacy Policy
-            </Link>{" "}
-            and{" "}
-            <Link href="/risk-disclaimer" className="underline">
-              Risk Disclaimer
-            </Link>
+        <div>
+          <label htmlFor={`${formName}-last`} className={labelCls}>
+            Last Name <span className={errCls}>*</span>
           </label>
+          <input
+            id={`${formName}-last`}
+            name="last_name"
+            type="text"
+            placeholder="Doe"
+            autoComplete="family-name"
+            value={lastName}
+            onChange={(e) => {
+              setLastName(e.target.value);
+              clearError("last_name");
+            }}
+            className={`mt-3 ${inputBase} ${
+              errors.last_name ? "border-coral" : inputBorder
+            }`}
+          />
+          {errors.last_name && (
+            <p className={`mt-2 text-sm ${errCls}`}>{errors.last_name}</p>
+          )}
         </div>
-        {errors.privacy && (
-          <p className="mt-2 text-sm text-coral">{errors.privacy}</p>
-        )}
-      </div>
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        aria-busy={status === "submitting"}
-        className="btn btn-volt w-full"
-      >
-        {status === "submitting" ? "Submitting..." : submitLabel}
-        {status !== "submitting" && (
-          <span className="arr" aria-hidden="true">→</span>
-        )}
-      </button>
+        <div>
+          <label htmlFor={`${formName}-email`} className={labelCls}>
+            Email Address <span className={errCls}>*</span>
+          </label>
+          <input
+            id={`${formName}-email`}
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              clearError("email");
+            }}
+            className={`mt-3 ${inputBase} ${
+              errors.email ? "border-coral" : inputBorder
+            }`}
+          />
+          {errors.email && (
+            <p className={`mt-2 text-sm ${errCls}`}>{errors.email}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor={`${formName}-phone`} className={labelCls}>
+            Phone Number <span className={errCls}>*</span>
+          </label>
+          <div className="iti-dark mt-3">
+            <input
+              ref={phoneRef}
+              id={`${formName}-phone`}
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                clearError("phone");
+              }}
+              className={`${inputBase} ${
+                errors.phone ? "border-coral" : inputBorder
+              }`}
+            />
+          </div>
+          {errors.phone && (
+            <p className={`mt-2 text-sm ${errCls}`}>{errors.phone}</p>
+          )}
+        </div>
+
+        <input type="hidden" name="source_page" value={pathname} readOnly />
+        <input type="hidden" name="form_name" value={formName} readOnly />
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
+        <div>
+          <div className="flex items-start gap-3">
+            <input
+              id={`${formName}-privacy`}
+              name="privacy"
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => {
+                setAgreed(e.target.checked);
+                clearError("privacy");
+              }}
+              className="mt-1 h-4 w-4 shrink-0 accent-volt"
+            />
+            <label
+              htmlFor={`${formName}-privacy`}
+              className={checkboxLabelCls}
+            >
+              I agree to the{" "}
+              <Link href="/privacy-policy" className="underline">
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/risk-disclaimer" className="underline">
+                Risk Disclaimer
+              </Link>
+            </label>
+          </div>
+          {errors.privacy && (
+            <p className={`mt-2 text-sm ${errCls}`}>{errors.privacy}</p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          aria-busy={status === "submitting"}
+          className="btn btn-volt w-full"
+        >
+          {status === "submitting" ? "Submitting..." : submitLabel}
+          {status !== "submitting" && (
+            <span className="arr" aria-hidden="true">→</span>
+          )}
+        </button>
 
         {serverError && (
-          <p className="text-sm text-coral" role="alert">
+          <p className={`text-sm ${errCls}`} role="alert">
             {serverError}
           </p>
         )}

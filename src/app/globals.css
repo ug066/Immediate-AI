@@ -224,6 +224,43 @@ input:-webkit-autofill:focus {
   transition: background-color 9999s ease-in-out 0s;
 }
 
+/* dark form overrides */
+.dark-form input:-webkit-autofill,
+.dark-form input:-webkit-autofill:hover,
+.dark-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #10131a inset;
+  box-shadow: 0 0 0 1000px #10131a inset;
+  -webkit-text-fill-color: #f1efe7;
+  caret-color: #f1efe7;
+}
+.dark-form .iti__selected-dial-code {
+  color: #f1efe7;
+}
+.dark-form .iti__arrow {
+  border-top-color: #f1efe7;
+}
+.dark-form .iti__divider {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.dark-form .iti__country-list {
+  background: #12151c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}
+.dark-form .iti__country {
+  color: #f1efe7;
+}
+.dark-form .iti__country.iti__highlight {
+  background: rgba(255, 184, 6, 0.12);
+}
+.dark-form .iti__country-list .iti__dial-code {
+  color: #9a9a92;
+}
+.dark-form .iti__search-input {
+  background: #12151c;
+  color: #f1efe7;
+}
+
 /* intl-tel-input theme overrides */
 .iti {
   width: 100%;
