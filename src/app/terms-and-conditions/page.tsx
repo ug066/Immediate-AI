@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 const SECTIONS = [
   {
     title: "Last Updated",
-    body: ["These Terms And Conditions were last updated on November 30, 2026."],
+    body: ["These Terms And Conditions were last updated on November 30, 2024."],
   },
   {
     title: "Acceptance Of These Terms",
