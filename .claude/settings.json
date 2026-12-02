@@ -10,7 +10,9 @@
       "Bash(curl -s http://localhost:3000/)",
       "Bash(curl -s \"https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22%5D\")",
       "Bash(node -e \"const s=require\\('sharp'\\);s\\('public/immediateai-img01.jpg'\\).metadata\\(\\).then\\(m=>console.log\\('dims:',m.width+'x'+m.height,'format:',m.format,'size:',Math.round\\(m.size/1024\\)+'kb'\\)\\)\")",
-      "Bash(node -e \"const fs=require\\('fs'\\);console.log\\('file exists:',fs.existsSync\\('public/immediateai-img01.jpg'\\)\\)\")"
+      "Bash(node -e \"const fs=require\\('fs'\\);console.log\\('file exists:',fs.existsSync\\('public/immediateai-img01.jpg'\\)\\)\")",
+      "Bash(find \"c:/Users/Usama Gilani/Desktop\" \"c:/Users/Usama Gilani/Downloads\" -maxdepth 3 -iname \"*img03*\" 2>/dev/null; find \"c:/Users/Usama Gilani/Desktop/ImmediateAI\" -iname \"*.avif\" 2>/dev/null | head -5)",
+      "Read(//c/Users/Usama Gilani/Desktop/**)"
     ]
   }
 }

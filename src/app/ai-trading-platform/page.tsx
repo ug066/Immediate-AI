@@ -105,12 +105,12 @@ export default function AITradingPlatformPage() {
 
       <section className="border-t border-white/5">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Reveal>
               <p className="label">What Is An AI Trading Platform</p>
             </Reveal>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-5">
             <Reveal>
               <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
                 What Is An AI Trading Platform?
@@ -129,6 +129,16 @@ export default function AITradingPlatformPage() {
                 The good ones share one habit. They explain everything.
                 Immediate AI was built that way from day one.
               </p>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-4">
+            <Reveal delay={150}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/immediateai-img03.avif"
+                alt="AI trading platform market analysis"
+                className="h-full min-h-[260px] w-full rounded-2xl border border-black/10 object-cover"
+              />
             </Reveal>
           </div>
         </div>
