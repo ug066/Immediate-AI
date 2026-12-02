@@ -3,6 +3,7 @@ import Link from "next/link";
 import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import HeroBanner from "@/components/HeroBanner";
+import HeroVideo from "@/components/HeroVideo";
 import MarketTicker from "@/components/MarketTicker";
 import MarketTable from "@/components/MarketTable";
 import FaqList from "@/components/FaqList";
@@ -352,6 +353,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <HeroVideo />
 
       <MarketTicker />
 
