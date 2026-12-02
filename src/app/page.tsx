@@ -406,6 +406,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 5. GET STARTED: dark band with white text and form */}
+      <section
+        id="get-started"
+        className="relative overflow-hidden border-t border-[#ffffff]/10 bg-[#0c0e12]"
+      >
+        <div
+          className="absolute -right-32 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#ffb806]/10 blur-[130px]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-[#ffb806]">
+                  <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
+                  Get Started
+                </p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h2 className="mt-6 font-display text-4xl font-semibold leading-tight text-[#ffffff] md:text-6xl">
+                  Join <span className="text-[#ffb806]">Now</span>
+                </h2>
+              </Reveal>
+              <Reveal delay={180}>
+                <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#b9b7ae]">
+                  Start free and stay free until you are ready. Your paper
+                  trading account opens the moment you sign in. Practice with
+                  virtual funds, test your strategies and only move to real
+                  markets when your plan proves itself.
+                </p>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <Reveal delay={150}>
+                <LeadForm
+                  panel
+                  dark
+                  formName="home-lead-form"
+                  submitLabel="Create Free Account"
+                />
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. FEATURES: zigzag rows */}
       <section id="features" className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
@@ -626,52 +672,6 @@ export default function Home() {
                 </div>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. GET STARTED: dark band with white text and form */}
-      <section
-        id="get-started"
-        className="relative overflow-hidden border-t border-[#ffffff]/10 bg-[#0c0e12]"
-      >
-        <div
-          className="absolute -right-32 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#ffb806]/10 blur-[130px]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
-          <div className="grid gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Reveal>
-                <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-[#ffb806]">
-                  <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
-                  Get Started
-                </p>
-              </Reveal>
-              <Reveal delay={100}>
-                <h2 className="mt-6 font-display text-4xl font-semibold leading-tight text-[#ffffff] md:text-6xl">
-                  Join <span className="text-[#ffb806]">Now</span>
-                </h2>
-              </Reveal>
-              <Reveal delay={180}>
-                <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#b9b7ae]">
-                  Start free and stay free until you are ready. Your paper
-                  trading account opens the moment you sign in. Practice with
-                  virtual funds, test your strategies and only move to real
-                  markets when your plan proves itself.
-                </p>
-              </Reveal>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <Reveal delay={150}>
-                <LeadForm
-                  panel
-                  dark
-                  formName="home-lead-form"
-                  submitLabel="Create Free Account"
-                />
-              </Reveal>
-            </div>
           </div>
         </div>
       </section>
