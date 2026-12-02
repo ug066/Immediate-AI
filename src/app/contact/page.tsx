@@ -80,6 +80,7 @@ export default function ContactPage() {
             <Reveal delay={120}>
               <LeadForm
                 panel
+                dark
                 formName="contact-form"
                 submitLabel="Submit Request"
               />
