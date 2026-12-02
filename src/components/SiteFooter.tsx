@@ -97,15 +97,6 @@ export default function SiteFooter() {
             </Link>
           </div>
         </div>
-
-        <div className="overflow-hidden border-t border-[#ffffff]/10 pb-10 pt-14">
-          <p
-            className="select-none bg-gradient-to-b from-[#ffffff]/12 to-[#ffffff]/0 bg-clip-text text-center font-display text-[clamp(3rem,13vw,11rem)] font-semibold leading-none tracking-tight text-transparent"
-            aria-hidden="true"
-          >
-            Immediate AI
-          </p>
-        </div>
       </div>
     </footer>
   );
