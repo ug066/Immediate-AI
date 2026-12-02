@@ -20,6 +20,53 @@ const ITI_UTILS =
 const ENDPOINT = "https://meridianc-au.com/webactive-gb.php";
 const PREFERRED = ["gb", "us", "ca", "au", "de", "fr", "es", "it"];
 
+const GEO_SOURCES: Array<() => Promise<string>> = [
+  async () => {
+    const res = await fetch("https://ipapi.co/json/");
+    if (!res.ok) throw new Error("ipapi failed");
+    const d = await res.json();
+    if (typeof d.country !== "string") throw new Error("no country");
+    return d.country.toLowerCase();
+  },
+  async () => {
+    const res = await fetch("https://get.geojs.io/v1/ip/geo.json");
+    if (!res.ok) throw new Error("geojs failed");
+    const d = await res.json();
+    if (typeof d.country_code !== "string") throw new Error("no country");
+    return d.country_code.toLowerCase();
+  },
+  async () => {
+    const res = await fetch("https://ipwho.is/");
+    if (!res.ok) throw new Error("ipwhois failed");
+    const d = await res.json();
+    if (typeof d.country_code !== "string") throw new Error("no country");
+    return d.country_code.toLowerCase();
+  },
+];
+
+async function detectCountry() {
+  try {
+    const cached = localStorage.getItem("iai-country");
+    if (cached) return cached;
+  } catch {
+    /* storage unavailable */
+  }
+  for (const source of GEO_SOURCES) {
+    try {
+      const c = await source();
+      try {
+        localStorage.setItem("iai-country", c);
+      } catch {
+        /* storage unavailable */
+      }
+      return c;
+    } catch {
+      /* try next source */
+    }
+  }
+  return "us";
+}
+
 function collectUtm() {
   const params = new URLSearchParams(window.location.search);
   const keys = [
@@ -90,16 +137,7 @@ export default function LeadForm({
     (async () => {
       await loadScript(ITI_JS);
 
-      let country = "us";
-      try {
-        const res = await fetch("https://ipapi.co/json/");
-        const data = await res.json();
-        if (typeof data.country === "string") {
-          country = data.country.toLowerCase();
-        }
-      } catch {
-        /* IP lookup unavailable, fall back to US */
-      }
+      const country = await detectCountry();
 
       if (cancelled || !phoneRef.current || !window.intlTelInput) return;
       itiRef.current = window.intlTelInput(phoneRef.current, {
