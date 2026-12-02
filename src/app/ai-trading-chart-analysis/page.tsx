@@ -95,7 +95,7 @@ export default function AITradingChartAnalysisPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="label">What Is AI Trading Chart Analysis</p>
+              <p className="label">The Basics</p>
             </Reveal>
           </div>
           <div className="lg:col-span-8">
@@ -163,7 +163,7 @@ export default function AITradingChartAnalysisPage() {
       <section className="border-t border-white/5">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
-            <p className="label">What It Does For You</p>
+            <p className="label">Key Benefits</p>
             <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
               What An AI Trading Analyzer Does For You
             </h2>

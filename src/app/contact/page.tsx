@@ -35,7 +35,7 @@ export default function ContactPage() {
       <PageHero
         label="Contact"
         title="Talk To A Human"
-        sub="Questions about the platform or ready to start? Leave your details and our team will reach out within one business day."
+        sub="Questions about the platform or ready to start? Leave your details and our team will reach out shortly."
       />
 
       <section>

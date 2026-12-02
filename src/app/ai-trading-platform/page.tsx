@@ -104,19 +104,17 @@ export default function AITradingPlatformPage() {
       />
 
       <section className="border-t border-white/5">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-3">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:px-10">
+          <div>
             <Reveal>
-              <p className="label">What Is An AI Trading Platform</p>
+              <p className="label">The Basics</p>
             </Reveal>
-          </div>
-          <div className="lg:col-span-5">
-            <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <Reveal delay={80}>
+              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
                 What Is An AI Trading Platform?
               </h2>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={150}>
               <p className="mt-8 text-lg leading-relaxed text-mist">
                 An AI trading platform is software that uses artificial
                 intelligence to help you understand markets before you trade.
@@ -124,20 +122,20 @@ export default function AITradingPlatformPage() {
                 language reads, setup ideas and risk checks in one place.
               </p>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal delay={220}>
               <p className="mt-6 text-lg leading-relaxed text-mist">
                 The good ones share one habit. They explain everything.
                 Immediate AI was built that way from day one.
               </p>
             </Reveal>
           </div>
-          <div className="lg:col-span-4">
-            <Reveal delay={150}>
+          <div>
+            <Reveal delay={120}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/immediateai-img03.avif"
                 alt="AI trading platform market analysis"
-                className="h-full min-h-[260px] w-full rounded-2xl border border-black/10 object-cover"
+                className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
               />
             </Reveal>
           </div>
@@ -147,7 +145,7 @@ export default function AITradingPlatformPage() {
       <section className="border-t border-white/5">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
-            <p className="label">Inside The Platform</p>
+            <p className="label">Platform Tools</p>
             <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
               What You Get Inside The Platform
             </h2>

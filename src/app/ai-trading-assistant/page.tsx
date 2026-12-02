@@ -76,7 +76,7 @@ export default function AITradingAssistantPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="label">What Is An AI Trading Assistant</p>
+              <p className="label">The Basics</p>
             </Reveal>
           </div>
           <div className="lg:col-span-8">
@@ -107,7 +107,7 @@ export default function AITradingAssistantPage() {
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
-            <p className="label">How It Helps</p>
+            <p className="label">In Practice</p>
             <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
               Four Ways The Assistant Helps You Trade
             </h2>

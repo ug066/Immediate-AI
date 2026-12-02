@@ -370,7 +370,7 @@ export default function Home() {
           </div>
           <div className="lg:col-span-9">
             <Reveal>
-              <p className="label">What Is Immediate AI</p>
+              <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={100}>
               <h2 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
@@ -603,7 +603,7 @@ export default function Home() {
       <section id="why" className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <Reveal>
-            <p className="label">Why Immediate AI</p>
+            <p className="label">The Difference</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight md:text-5xl">
@@ -687,7 +687,7 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="label">What Traders Say</p>
+            <p className="label">Reviews</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">

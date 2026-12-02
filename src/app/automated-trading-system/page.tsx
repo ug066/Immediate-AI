@@ -80,7 +80,7 @@ export default function AutomatedTradingSystemPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="label">What Is An Automated Trading System</p>
+              <p className="label">The Basics</p>
             </Reveal>
           </div>
           <div className="lg:col-span-8">
