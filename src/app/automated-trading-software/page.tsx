@@ -78,31 +78,39 @@ export default function AutomatedTradingSoftwarePage() {
       />
 
       <section className="border-t border-white/5">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-4">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:px-10">
+          <div>
             <Reveal>
               <p className="label">The Basics</p>
             </Reveal>
-          </div>
-          <div className="lg:col-span-8">
-            <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <Reveal delay={80}>
+              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
                 What Is Automated Trading Software?
               </h2>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={150}>
               <p className="mt-8 text-lg leading-relaxed text-mist">
                 Automated trading software handles the parts of trading that
                 repeat. Scanning markets, marking charts, checking risk and
                 testing strategies. The parts that eat your hours.
               </p>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal delay={220}>
               <p className="mt-6 text-lg leading-relaxed text-mist">
                 Good AI trading software does one more thing. It explains
                 itself. Every finding arrives in plain language so you know
                 what you are looking at and why it matters.
               </p>
+            </Reveal>
+          </div>
+          <div>
+            <Reveal delay={120}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/immediateai-img04.avif"
+                alt="Automated trading software in action"
+                className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
+              />
             </Reveal>
           </div>
         </div>
