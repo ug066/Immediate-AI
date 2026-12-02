@@ -3,6 +3,7 @@ import Link from "next/link";
 import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import HeroVideo from "@/components/HeroVideo";
+import HeroBanner from "@/components/HeroBanner";
 import MarketTicker from "@/components/MarketTicker";
 import MarketTable from "@/components/MarketTable";
 import FaqList from "@/components/FaqList";
@@ -403,6 +404,13 @@ export default function Home() {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* GLOBE BANNER: centered between what is and features */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal>
+          <HeroBanner />
+        </Reveal>
       </section>
 
       {/* 3. FEATURES: zigzag rows */}
