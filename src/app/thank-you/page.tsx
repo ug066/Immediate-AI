@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Thank You",
   robots: { index: false },
+  ...seo("/thank-you"),
 };
 
 export default function ThankYouPage() {

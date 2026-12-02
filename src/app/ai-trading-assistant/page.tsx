@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "AI Trading Assistant | An AI Powered Trading Assistant Beside You",
   description:
     "Meet the Immediate AI trading assistant. An AI powered trading assistant that reads markets, explains charts and checks risk. Also works as an AI stock trading assistant for the markets you follow.",
+  ...seo("/ai-trading-assistant"),
 };
 
 const HELPS = [

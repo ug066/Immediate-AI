@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "AI Trading Chart Analysis | Read Charts Without Squinting",
   description:
     "AI trading chart analysis that spots patterns, marks key levels and translates indicators into plain English. An AI trading analyzer built for traders who want to understand charts fast.",
+  ...seo("/ai-trading-chart-analysis"),
 };
 
 const STEPS = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Contact | Talk To The Immediate AI Team",
   description:
     "Questions about the Immediate AI trading platform or ready to start? Leave your details and our team will reach out within one business day.",
+  ...seo("/contact"),
 };
 
 const INFO = [

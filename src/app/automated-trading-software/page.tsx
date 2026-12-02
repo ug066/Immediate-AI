@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Automated Trading Software | AI Trading Software That Explains Itself",
   description:
     "Automated trading software that scans markets, marks charts and checks risk in plain language. AI trading software built for traders who want tools that explain themselves.",
+  ...seo("/automated-trading-software"),
 };
 
 const COMPARISON = [

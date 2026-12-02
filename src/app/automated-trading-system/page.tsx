@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Automated Trading System | Automation That Keeps You In Control",
   description:
     "An automated trading system that scans markets, tests strategies and manages risk. You approve every trade. Learn how Immediate AI automates the busywork and keeps decisions human.",
+  ...seo("/automated-trading-system"),
 };
 
 const PARTS = [

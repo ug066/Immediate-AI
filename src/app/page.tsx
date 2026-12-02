@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { seo } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import DashboardMock from "@/components/DashboardMock";
 import MarketTicker from "@/components/MarketTicker";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   title: "AI Trading Platform And Trading Bot For Global Traders",
   description:
     "Immediate AI is an AI trading platform with market analysis, chart analysis, trading signals, paper trading, a strategy builder and backtesting. Trade with a plan, not a guess.",
+  ...seo("/"),
 };
 
 const FEATURES = [

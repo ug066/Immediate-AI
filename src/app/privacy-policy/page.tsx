@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import LegalDoc from "@/components/LegalDoc";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "The Immediate AI privacy policy. What information we collect, how we use it and how we protect your data.",
+  ...seo("/privacy-policy"),
 };
 
 const SECTIONS = [

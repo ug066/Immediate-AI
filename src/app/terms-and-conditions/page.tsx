@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import LegalDoc from "@/components/LegalDoc";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Terms And Conditions",
   description:
     "The terms and conditions for using the Immediate AI trading platform. Your rights, our rules and the limits of the service.",
+  ...seo("/terms-and-conditions"),
 };
 
 const SECTIONS = [
