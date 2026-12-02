@@ -300,12 +300,8 @@ function SecurityIcon({ name }: { name: string }) {
 export default function Home() {
   return (
     <>
-      {/* 1. HERO: big type + dashboard screen */}
+      {/* 1. HERO: centered type + dashboard screen */}
       <section className="relative flex min-h-svh flex-col justify-center overflow-hidden pt-[76px]">
-        <div
-          className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_35%,black_20%,transparent_75%)]"
-          aria-hidden="true"
-        />
         <div
           className="absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-volt/10 blur-[140px]"
           aria-hidden="true"
@@ -315,25 +311,25 @@ export default function Home() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-10">
+        <div className="relative mx-auto w-full max-w-7xl px-6 text-center lg:px-10">
           <Reveal>
             <p className="label">Immediate AI · AI Trading Platform</p>
           </Reveal>
           <Reveal delay={80}>
-            <h1 className="mt-7 max-w-5xl font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight">
+            <h1 className="mx-auto mt-7 max-w-5xl font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight">
               <span className="text-volt">Immediate AI</span> Turns Market
               Noise Into A Clear Trading Plan
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
               Read markets in plain language, test ideas with zero risk and
               follow signals that explain themselves. You make every call. Our
               AI does the heavy reading.
             </p>
           </Reveal>
           <Reveal delay={240}>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link href="/ai-trading-platform" className="btn btn-volt">
                 Start Trading Now{" "}
                 <span className="arr" aria-hidden="true">→</span>
@@ -348,7 +344,7 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="relative mt-16 w-full px-6 md:mt-20 lg:px-10">
+        <div className="relative mx-auto mt-16 w-full max-w-7xl px-6 md:mt-20 lg:px-10">
           <Reveal delay={300}>
             <DashboardMock />
           </Reveal>
