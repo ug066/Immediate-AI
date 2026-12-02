@@ -82,7 +82,7 @@ const STEPS = [
   },
   {
     num: "03",
-    title: "Trade With A Plan",
+    title: "Trade Your Plan",
     text: "Apply your rules with signals and risk tools beside you. Review results and improve over time.",
   },
 ];

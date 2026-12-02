@@ -1,61 +1,50 @@
-const MARKETS = [
-  {
-    name: "BTC USD",
-    price: "97,482.30",
-    change: "+2.4%",
-    up: true,
-    spark: [20, 22, 21, 25, 27, 26, 30, 32],
-  },
-  {
-    name: "ETH USD",
-    price: "3,412.80",
-    change: "+1.8%",
-    up: true,
-    spark: [30, 28, 29, 33, 31, 34, 36, 35],
-  },
-  {
-    name: "EUR USD",
-    price: "1.0842",
-    change: "+0.2%",
-    up: true,
-    spark: [14, 15, 13, 16, 18, 17, 19, 21],
-  },
-  {
-    name: "GBP USD",
-    price: "1.2708",
-    change: "-0.1%",
-    up: false,
-    spark: [22, 20, 21, 19, 18, 20, 17, 16],
-  },
-  {
-    name: "USD JPY",
-    price: "152.44",
-    change: "-0.3%",
-    up: false,
-    spark: [25, 24, 26, 23, 22, 21, 23, 20],
-  },
-  {
-    name: "GOLD",
-    price: "2,745.60",
-    change: "+0.6%",
-    up: true,
-    spark: [10, 12, 11, 14, 15, 14, 17, 19],
-  },
-  {
-    name: "S&P 500",
-    price: "6,218.75",
-    change: "+0.4%",
-    up: true,
-    spark: [18, 17, 19, 20, 22, 21, 23, 25],
-  },
-  {
-    name: "NASDAQ 100",
-    price: "21,904.10",
-    change: "+0.7%",
-    up: true,
-    spark: [15, 16, 18, 17, 20, 22, 21, 24],
-  },
+"use client";
+
+import { useEffect, useState } from "react";
+
+const SYMBOLS = [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LTCUSDT",
 ];
+
+const NAMES: Record<string, string> = {
+  BTCUSDT: "BTC USD",
+  ETHUSDT: "ETH USD",
+  SOLUSDT: "SOL USD",
+  XRPUSDT: "XRP USD",
+  BNBUSDT: "BNB USD",
+  DOGEUSDT: "DOGE USD",
+  ADAUSDT: "ADA USD",
+  LTCUSDT: "LTC USD",
+};
+
+type Row = {
+  name: string;
+  price: string;
+  change: string;
+  up: boolean;
+  spark: number[];
+};
+
+function formatPrice(n: number) {
+  if (isNaN(n)) return "0.00";
+  if (n >= 1) {
+    return n.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+  return n.toLocaleString("en-US", {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  });
+}
 
 function Sparkline({ points, up }: { points: number[]; up: boolean }) {
   const max = Math.max(...points);
@@ -88,6 +77,53 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
 }
 
 export default function MarketTable() {
+  const [rows, setRows] = useState<Row[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const results = await Promise.all(
+          SYMBOLS.map(async (s) => {
+            const res = await fetch(
+              `https://api.binance.com/api/v3/klines?symbol=${s}&interval=1h&limit=25`
+            );
+            const data = await res.json();
+            const closes: number[] = Array.isArray(data)
+              ? data.map((d: unknown[]) => Number(d[4]))
+              : [];
+            return { s, closes };
+          })
+        );
+        if (cancelled || results.some((r) => r.closes.length === 0)) return;
+        setRows(
+          results.map(({ s, closes }) => {
+            const last = closes[closes.length - 1];
+            const first = closes[0];
+            const change = first ? ((last - first) / first) * 100 : 0;
+            return {
+              name: NAMES[s] || s,
+              price: formatPrice(last),
+              change: `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`,
+              up: change >= 0,
+              spark: closes.slice(-12),
+            };
+          })
+        );
+      } catch {
+        /* keep previous data */
+      }
+    };
+
+    load();
+    const id = setInterval(load, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, []);
+
   return (
     <div className="rounded-2xl border border-[#ffffff]/10 bg-[#0c0e12] p-6 shadow-[0_24px_70px_-30px_rgba(10,12,20,0.5)] md:p-10">
       <div className="overflow-x-auto">
@@ -107,42 +143,49 @@ export default function MarketTable() {
             </tr>
           </thead>
           <tbody>
-            {MARKETS.map((m) => (
-              <tr
-                key={m.name}
-                className="border-b border-[#ffffff]/10 transition-colors hover:bg-[#ffffff]/[0.03]"
-              >
-                <td className="py-4 pr-6">
-                  <span className="flex items-center gap-3 font-display text-base font-medium text-[#e8e6df]">
-                    <span
-                      className={`pulse-dot h-1.5 w-1.5 rounded-full ${
-                        m.up ? "bg-[#ffb806]" : "bg-[#ff6b5e]"
-                      }`}
-                    />
-                    {m.name}
-                  </span>
-                </td>
-                <td className="py-4 pr-6 text-base text-[#f1efe7] tabular-nums">
-                  {m.price}
-                </td>
-                <td
-                  className={`py-4 pr-6 text-base font-medium tabular-nums ${
-                    m.up ? "text-[#ffb806]" : "text-[#ff6b5e]"
-                  }`}
-                >
-                  {m.change}
-                </td>
-                <td className="py-4">
-                  <Sparkline points={m.spark} up={m.up} />
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="py-10 text-center text-sm text-[#8a8880]">
+                  Loading live market data...
                 </td>
               </tr>
-            ))}
+            ) : (
+              rows.map((m) => (
+                <tr
+                  key={m.name}
+                  className="border-b border-[#ffffff]/10 transition-colors hover:bg-[#ffffff]/[0.03]"
+                >
+                  <td className="py-4 pr-6">
+                    <span className="flex items-center gap-3 font-display text-base font-medium text-[#e8e6df]">
+                      <span
+                        className={`pulse-dot h-1.5 w-1.5 rounded-full ${
+                          m.up ? "bg-[#ffb806]" : "bg-[#ff6b5e]"
+                        }`}
+                      />
+                      {m.name}
+                    </span>
+                  </td>
+                  <td className="py-4 pr-6 text-base text-[#f1efe7] tabular-nums">
+                    {m.price}
+                  </td>
+                  <td
+                    className={`py-4 pr-6 text-base font-medium tabular-nums ${
+                      m.up ? "text-[#ffb806]" : "text-[#ff6b5e]"
+                    }`}
+                  >
+                    {m.change}
+                  </td>
+                  <td className="py-4">
+                    <Sparkline points={m.spark} up={m.up} />
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
       <p className="mt-6 text-sm leading-relaxed text-[#8a8880]">
-        Sample data shown for demonstration. Figures are for display only and
-        are not live market quotes.
+        Live prices from public exchange data. Updates every 30 seconds.
       </p>
     </div>
   );

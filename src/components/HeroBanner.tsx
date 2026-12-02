@@ -46,9 +46,9 @@ export default function HeroBanner() {
             Immediate AI · AI Trading
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-[#ffffff] md:text-5xl">
-            Trade With A Plan.
+            Markets Move.
             <br />
-            <span className="text-[#ffb806]">Not A Guess.</span>
+            <span className="text-[#ffb806]">Plans Keep You Calm.</span>
           </h2>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#b9b7ae] md:text-base">
             AI market reads, chart analysis and risk checks. All in one place.
