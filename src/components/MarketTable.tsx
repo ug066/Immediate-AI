@@ -89,7 +89,7 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
 
 export default function MarketTable() {
   return (
-    <div>
+    <div className="rounded-2xl border border-[#ffffff]/10 bg-[#0c0e12] p-6 shadow-[0_24px_70px_-30px_rgba(10,12,20,0.5)] md:p-10">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left">
           <thead>
