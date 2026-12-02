@@ -33,9 +33,9 @@ export default function HeroVideo() {
         preload="auto"
       />
       {/* black layer over the video */}
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-black/45" />
       {/* extra depth for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/5 to-black/55" />
     </div>
   );
 }
