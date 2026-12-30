@@ -81,7 +81,7 @@ export default function AITradingAssistantPage() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 What Is An AI Trading Assistant?
               </h2>
             </Reveal>
@@ -107,6 +107,8 @@ export default function AITradingAssistantPage() {
               <img
                 src="/immediateai-img05.svg"
                 alt="AI trading assistant working beside a trader"
+                loading="lazy"
+                decoding="async"
                 className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 bg-coal object-cover"
               />
             </Reveal>
@@ -118,7 +120,7 @@ export default function AITradingAssistantPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">In Practice</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               Four Ways The Assistant Helps You Trade
             </h2>
           </Reveal>
@@ -148,7 +150,7 @@ export default function AITradingAssistantPage() {
           <div>
             <Reveal>
               <p className="label">Assistant In Action</p>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 Every Update Comes With A Reason
               </h2>
             </Reveal>
@@ -182,7 +184,7 @@ export default function AITradingAssistantPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Common Questions</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               AI Trading Assistant FAQs
             </h2>
           </Reveal>

@@ -86,7 +86,7 @@ export default function AutomatedTradingSoftwarePage() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 What Is Automated Trading Software?
               </h2>
             </Reveal>
@@ -111,6 +111,8 @@ export default function AutomatedTradingSoftwarePage() {
               <img
                 src="/immediateai-img04.avif"
                 alt="Automated trading software in action"
+                loading="lazy"
+                decoding="async"
                 className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
               />
             </Reveal>
@@ -122,7 +124,7 @@ export default function AutomatedTradingSoftwarePage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">The Difference</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               AI Trading Software Vs Guessing
             </h2>
           </Reveal>
@@ -158,7 +160,7 @@ export default function AutomatedTradingSoftwarePage() {
             <div className="lg:col-span-5">
               <Reveal>
                 <p className="label">Inside The Software</p>
-                <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+                <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                   Seven Tools In One Place
                 </h2>
               </Reveal>
@@ -197,7 +199,7 @@ export default function AutomatedTradingSoftwarePage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Common Questions</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               Automated Trading Software FAQs
             </h2>
           </Reveal>
@@ -205,7 +207,7 @@ export default function AutomatedTradingSoftwarePage() {
             <FaqList items={FAQS} />
           </div>
           <Reveal delay={150}>
-            <p className="mt-10 text-sm leading-relaxed text-mist/70">
+            <p className="mt-10 text-sm leading-relaxed text-mist">
               Software helps you trade with more information. It cannot remove
               market risk. Read our{" "}
               <Link href="/risk-disclaimer" className="text-volt hover:underline">

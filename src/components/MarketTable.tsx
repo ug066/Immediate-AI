@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SYMBOLS = [
   "BTCUSDT",
@@ -90,9 +90,11 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
 export default function MarketTable() {
   const [rows, setRows] = useState<Row[]>([]);
   const [failed, setFailed] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
+    let intervalId: number | undefined;
 
     const loadFromCoinGecko = async () => {
       const ids = SYMBOLS.map((s) => COINGECKO_MAP[s]).join(",");
@@ -172,16 +174,40 @@ export default function MarketTable() {
       }
     };
 
-    load();
-    const id = setInterval(load, 30000);
+    // Start fetching when the table is close to the viewport, so its
+    // requests do not compete with the first screen while it paints.
+    let io: IntersectionObserver | undefined;
+    const startPolling = () => {
+      if (intervalId !== undefined || cancelled) return;
+      load();
+      intervalId = window.setInterval(load, 30000);
+    };
+    if (rootRef.current && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            startPolling();
+            io?.disconnect();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      io.observe(rootRef.current);
+    } else {
+      startPolling();
+    }
     return () => {
       cancelled = true;
-      clearInterval(id);
+      io?.disconnect();
+      if (intervalId !== undefined) clearInterval(intervalId);
     };
   }, []);
 
   return (
-    <div className="rounded-2xl border border-[#ffffff]/10 bg-[#0c0e12] p-6 shadow-[0_24px_70px_-30px_rgba(10,12,20,0.5)] md:p-10">
+    <div
+      ref={rootRef}
+      className="rounded-2xl border border-[#ffffff]/10 bg-[#0c0e12] p-6 shadow-[0_24px_70px_-30px_rgba(10,12,20,0.5)] md:p-10"
+    >
       {/* Mobile: stacked rows so nothing is cut off or needs sideways scrolling */}
       {rows.length === 0 ? (
         <p className="py-10 text-center text-sm text-[#8a8880] md:hidden">

@@ -15,7 +15,7 @@ export default function NotFound() {
       />
       <div className="relative">
         <p className="label">Error 404</p>
-        <h1 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
+        <h1 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
           This Page Could Not Be Found
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-mist">

@@ -85,7 +85,7 @@ export default function AutomatedTradingSystemPage() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 What Is An Automated Trading System?
               </h2>
             </Reveal>
@@ -111,6 +111,8 @@ export default function AutomatedTradingSystemPage() {
               <img
                 src="/immediateai-img02.avif"
                 alt="Automated trading system in action"
+                loading="lazy"
+                decoding="async"
                 className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
               />
             </Reveal>
@@ -122,7 +124,7 @@ export default function AutomatedTradingSystemPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">How The System Works</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               Five Parts. One Working System.
             </h2>
           </Reveal>
@@ -154,7 +156,7 @@ export default function AutomatedTradingSystemPage() {
         />
         <div className="relative mx-auto max-w-4xl px-6 py-28 text-center md:py-36">
           <Reveal>
-            <p className="font-serif text-4xl leading-tight text-paper md:text-6xl">
+            <p className="font-serif text-2xl leading-tight text-paper sm:text-4xl md:text-6xl">
               Automation should never mean autopilot.
             </p>
           </Reveal>
@@ -174,7 +176,7 @@ export default function AutomatedTradingSystemPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Common Questions</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               Automated Trading System FAQs
             </h2>
           </Reveal>
@@ -182,7 +184,7 @@ export default function AutomatedTradingSystemPage() {
             <FaqList items={FAQS} />
           </div>
           <Reveal delay={150}>
-            <p className="mt-10 text-sm leading-relaxed text-mist/70">
+            <p className="mt-10 text-sm leading-relaxed text-mist">
               Automation does not remove risk. Markets can move against any
               system. Read our{" "}
               <Link href="/risk-disclaimer" className="text-volt hover:underline">

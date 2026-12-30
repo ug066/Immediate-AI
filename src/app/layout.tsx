@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import RevealInit from "@/components/RevealInit";
+import Analytics from "@/components/Analytics";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const poppins = Poppins({
@@ -81,7 +82,8 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} bg-ink text-paper font-body antialiased`}
       >
-        <GoogleTagManager gtmId="GTM-T68JMLDD" />
+        <Analytics />
+        <RevealInit />
         <SiteNav />
         <main>{children}</main>
         <SiteFooter />

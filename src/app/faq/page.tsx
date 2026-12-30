@@ -66,7 +66,7 @@ export default function FaqPage() {
       <section>
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <FaqList items={FAQS} />
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-mist/70">
+          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-mist">
             Signals and analysis are research tools. They are not financial
             advice and they never promise profit. Read our{" "}
             <Link href="/risk-disclaimer" className="text-volt hover:underline">

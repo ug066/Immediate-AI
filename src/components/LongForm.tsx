@@ -33,7 +33,7 @@ export default function LongForm({
     <section className={`border-t border-white/5 ${className}`}>
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
         <p className="label">{label}</p>
-        <h2 className="mt-6 max-w-3xl font-display text-3xl font-medium leading-tight md:text-4xl">
+        <h2 className="mt-6 max-w-3xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
           {title}
         </h2>
         {intro ? (

@@ -29,8 +29,12 @@ export default function HeroBanner() {
         <div className="absolute right-0 top-0 h-full w-[52%] md:w-[46%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/banner-img.jpg"
+            src="/images/banner-img.webp"
             alt="Immediate AI trading visual"
+            width={640}
+            height={960}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
           <div
@@ -45,7 +49,7 @@ export default function HeroBanner() {
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#ffb806]" />
             Immediate AI · AI Trading
           </p>
-          <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-[#ffffff] md:text-5xl">
+          <h2 className="mt-4 font-display text-2xl font-bold leading-tight text-[#ffffff] sm:text-3xl md:text-5xl">
             Markets Move.
             <br />
             <span className="text-[#ffb806]">Plans Keep You Calm.</span>

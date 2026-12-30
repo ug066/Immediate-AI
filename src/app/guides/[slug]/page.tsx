@@ -92,7 +92,7 @@ export default async function GuidePage({
 
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+          <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
             Key Takeaways
           </h2>
           <ul className="mt-8 max-w-3xl list-disc space-y-3 pl-5 text-lg leading-relaxed text-mist marker:text-volt">
@@ -100,7 +100,7 @@ export default async function GuidePage({
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-mist/70">
+          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-mist">
             This guide is for education only and is not financial advice.
             Trading involves risk, including the loss of your capital. Read our{" "}
             <Link href="/risk-disclaimer" className="text-volt hover:underline">

@@ -44,6 +44,10 @@ export default function SiteFooter() {
             <img
               src="/logo.webp"
               alt="Immediate AI"
+              width={350}
+              height={55}
+              loading="lazy"
+              decoding="async"
               className="h-10 w-auto"
             />
             <p className="mt-6 max-w-sm leading-relaxed text-[#b9b7ae]">

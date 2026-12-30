@@ -54,7 +54,7 @@ export default function SignalFeed() {
             <span className="pulse-dot h-2 w-2 rounded-full bg-volt" />
             Live Feed
           </p>
-          <p className="text-xs text-mist/60">Sample view</p>
+          <p className="text-xs text-mist">Sample view</p>
         </div>
 
         <ul>
@@ -63,7 +63,7 @@ export default function SignalFeed() {
               key={r.time}
               className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 border-b border-white/8 py-5 md:grid-cols-[56px_84px_1fr_auto] md:gap-5"
             >
-              <span className="order-1 text-sm text-mist/70 tabular-nums md:order-none">
+              <span className="order-1 text-sm text-mist tabular-nums md:order-none">
                 {r.time}
               </span>
               <span className="order-2 font-display text-sm font-semibold text-paper/90 md:order-none">
@@ -82,7 +82,7 @@ export default function SignalFeed() {
           ))}
         </ul>
 
-        <p className="mt-6 text-sm leading-relaxed text-mist/70">
+        <p className="mt-6 text-sm leading-relaxed text-mist">
           Sample feed shown for demonstration. Signals are research tools,
           never financial advice.
         </p>

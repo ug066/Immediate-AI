@@ -22,7 +22,7 @@ export default function ThankYouPage() {
           <p className="label">Thank You</p>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
+          <h1 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
             Your Request Is On Its Way
           </h1>
         </Reveal>

@@ -129,7 +129,11 @@ export default function LeadForm({
 }: Props) {
   const router = useRouter();
   const phoneRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const itiRef = useRef<any>(null);
+  const itiStartedRef = useRef(false);
+  const cancelledRef = useRef(false);
+  const ensureInitRef = useRef<() => void>(() => {});
   const inFlightRef = useRef(false);
   const mountedRef = useRef(true);
 
@@ -150,7 +154,8 @@ export default function LeadForm({
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    cancelledRef.current = false;
+    itiStartedRef.current = false;
 
     const loadScript = (src: string) =>
       new Promise<void>((resolve) => {
@@ -163,29 +168,71 @@ export default function LeadForm({
         document.head.appendChild(s);
       });
 
-    if (!document.querySelector(`link[href="${ITI_CSS}"]`)) {
-      const l = document.createElement("link");
-      l.rel = "stylesheet";
-      l.href = ITI_CSS;
-      document.head.appendChild(l);
-    }
+    const removeBrokenItiAria = () => {
+      const flag = document.querySelector<HTMLElement>(".iti__selected-flag");
+      if (!flag) return;
+      const active = flag.getAttribute("aria-activedescendant");
+      if (active && !document.getElementById(active)) {
+        flag.removeAttribute("aria-activedescendant");
+      }
+      const controls = flag.getAttribute("aria-controls");
+      if (controls && !document.getElementById(controls)) {
+        flag.removeAttribute("aria-controls");
+        flag.removeAttribute("aria-owns");
+      }
+    };
 
-    (async () => {
+    const initIti = async () => {
+      if (itiStartedRef.current || !phoneRef.current || itiRef.current) return;
+      itiStartedRef.current = true;
+      if (!document.querySelector(`link[href="${ITI_CSS}"]`)) {
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = ITI_CSS;
+        document.head.appendChild(l);
+      }
       await loadScript(ITI_JS);
-
+      if (
+        cancelledRef.current ||
+        !phoneRef.current ||
+        !window.intlTelInput ||
+        itiRef.current
+      ) {
+        return;
+      }
       const country = detectCountry();
-
-      if (cancelled || !phoneRef.current || !window.intlTelInput) return;
       itiRef.current = window.intlTelInput(phoneRef.current, {
         initialCountry: country,
         separateDialCode: true,
         preferredCountries: PREFERRED,
         utilsScript: ITI_UTILS,
       });
-    })();
+      removeBrokenItiAria();
+    };
+
+    ensureInitRef.current = initIti;
+
+    // The phone library is loaded only when the form is close to the
+    // viewport or the phone field gets focus, so it does not delay the first
+    // paint of the page.
+    let io: IntersectionObserver | undefined;
+    if (formRef.current && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            initIti();
+            io?.disconnect();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      io.observe(formRef.current);
+    }
 
     return () => {
-      cancelled = true;
+      cancelledRef.current = true;
+      itiStartedRef.current = false;
+      io?.disconnect();
       if (itiRef.current) {
         itiRef.current.destroy();
         itiRef.current = null;
@@ -213,11 +260,12 @@ export default function LeadForm({
     } else if (rawPhone.startsWith("0")) {
       e.phone =
         "Please remove the leading 0. The country dial code is already selected.";
-    } else if (itiRef.current) {
-      if (!itiRef.current.isValidNumber()) {
-        e.phone = "Please enter a valid phone number.";
-      }
-    } else if (!/^\d{6,15}$/.test(rawPhone.replace(/[\s()+-]/g, ""))) {
+    } else if (itiRef.current && itiRef.current.isValidNumber() === false) {
+      e.phone = "Please enter a valid phone number.";
+    } else if (
+      !itiRef.current &&
+      !/^\d{6,15}$/.test(rawPhone.replace(/[\s()+-]/g, ""))
+    ) {
       e.phone = "Please enter a valid phone number.";
     }
     setErrors(e);
@@ -365,7 +413,7 @@ export default function LeadForm({
           : ""
       }`}
     >
-      <form onSubmit={onSubmit} noValidate data-form={formName} className="space-y-6">
+      <form ref={formRef} onSubmit={onSubmit} noValidate data-form={formName} className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="firstName" className={labelCls}>
@@ -467,6 +515,8 @@ export default function LeadForm({
               required
               autoComplete="tel"
               value={phone}
+              onFocus={() => ensureInitRef.current()}
+              onPointerDown={() => ensureInitRef.current()}
               aria-invalid={errors.phone ? true : undefined}
               aria-describedby={errors.phone ? "phone-error" : undefined}
               onChange={(e) => {

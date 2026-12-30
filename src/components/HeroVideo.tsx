@@ -14,28 +14,58 @@ export default function HeroVideo() {
     v.addEventListener("loadedmetadata", setRate);
     v.addEventListener("ratechange", setRate);
 
-    // Load the video only after the page has finished loading, so it does
-    // not compete with text, fonts and images for bandwidth (better LCP).
+    // Load the video only after the visitor interacts, or after the page has
+    // been open for a few quiet seconds. The 1.7 MB video then never competes
+    // with text, fonts and images while the first screen is painting.
     // Visitors who prefer reduced motion keep the static poster.
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    if (reduceMotion) {
+      return () => {
+        v.removeEventListener("loadedmetadata", setRate);
+        v.removeEventListener("ratechange", setRate);
+      };
+    }
+
+    let started = false;
+    let timer: number | undefined;
+    const events = ["pointerdown", "keydown", "touchstart", "scroll", "wheel"];
     const start = () => {
-      if (reduceMotion) return;
+      if (started) return;
+      started = true;
+      cleanup();
       v.preload = "auto";
       v.load();
       v.play().catch(() => {});
     };
-    let timer: number | undefined;
-    const schedule = () => {
-      timer = window.setTimeout(start, 300);
+    let loadListenerAttached = false;
+    const scheduleFallback = () => {
+      if (loadListenerAttached) {
+        window.removeEventListener("load", scheduleFallback);
+        loadListenerAttached = false;
+      }
+      timer = window.setTimeout(start, 5000);
     };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
+    const cleanup = () => {
+      events.forEach((name) => window.removeEventListener(name, start));
+      if (timer) window.clearTimeout(timer);
+      if (loadListenerAttached) {
+        window.removeEventListener("load", scheduleFallback);
+        loadListenerAttached = false;
+      }
+    };
+    events.forEach((name) =>
+      window.addEventListener(name, start, { passive: true, once: true })
+    );
+    if (document.readyState === "complete") scheduleFallback();
+    else {
+      loadListenerAttached = true;
+      window.addEventListener("load", scheduleFallback, { once: true });
+    }
 
     return () => {
-      if (timer) window.clearTimeout(timer);
-      window.removeEventListener("load", schedule);
+      cleanup();
       v.removeEventListener("loadedmetadata", setRate);
       v.removeEventListener("ratechange", setRate);
     };

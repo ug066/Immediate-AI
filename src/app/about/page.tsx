@@ -31,7 +31,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <div className="max-w-3xl">
             <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 Why We Built Immediate AI
               </h2>
             </Reveal>
@@ -57,7 +57,7 @@ export default function AboutPage() {
       <section className="border-t border-white/5 bg-coal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
-            <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               What Immediate AI Is And Is Not
             </h2>
           </Reveal>
@@ -94,7 +94,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 How We Think About Risk
               </h2>
             </Reveal>
@@ -128,7 +128,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <div className="max-w-3xl">
             <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 Start With Practice, Not Money
               </h2>
             </Reveal>

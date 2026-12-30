@@ -18,7 +18,7 @@ export default function PageHero({ label, title, sub }: Props) {
           <p className="label">{label}</p>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="mt-7 max-w-4xl font-display text-[clamp(2.4rem,5.6vw,4.6rem)] font-semibold leading-[1.04] tracking-tight">
+          <h1 className="mt-7 max-w-4xl font-display text-[1.85rem] font-semibold leading-[1.04] tracking-tight sm:text-[clamp(2.4rem,5.6vw,4.6rem)]">
             {title}
           </h1>
         </Reveal>

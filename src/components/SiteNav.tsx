@@ -93,6 +93,8 @@ export default function SiteNav() {
             <img
               src="/logo.webp"
               alt="Immediate AI"
+              width={350}
+              height={55}
               className="h-9 w-auto md:h-10"
             />
           </Link>
@@ -151,10 +153,10 @@ export default function SiteNav() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-[#ffffff]/10 py-5 font-display text-3xl font-medium text-[#e8e6df]"
+                  className="flex items-center justify-between border-b border-[#ffffff]/10 py-4 font-display text-xl font-medium text-[#e8e6df] sm:py-5 sm:text-2xl md:text-3xl"
                 >
                   {l.label}
-                  <span className="text-2xl text-[#ffb806]" aria-hidden="true">
+                  <span className="text-xl text-[#ffb806] sm:text-2xl" aria-hidden="true">
                     →
                   </span>
                 </Link>

@@ -33,7 +33,7 @@ export default function CTASection({
           <p className="label">{label}</p>
         </Reveal>
         <Reveal delay={100}>
-          <h2 className="mt-8 font-display text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
+          <h2 className="mt-8 font-display text-2xl font-semibold leading-[1.1] tracking-tight sm:text-3xl md:text-5xl">
             {title}
           </h2>
         </Reveal>

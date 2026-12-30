@@ -289,7 +289,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal delay={80}>
-            <h1 className="mx-auto mt-7 max-w-5xl font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight text-[#ffffff]">
+            <h1 className="mx-auto mt-7 max-w-5xl font-display text-[1.75rem] font-semibold leading-[1.05] tracking-tight text-[#ffffff] sm:text-[clamp(2.2rem,5vw,4.2rem)]">
               <span className="text-[#ffb806]">Immediate AI</span> Turns Market
               Noise Into A Clear Trading Plan
             </h1>
@@ -332,7 +332,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-28 lg:grid-cols-12 lg:px-10 lg:py-36">
           <div className="lg:col-span-3">
             <Reveal>
-              <span className="outline-num floaty block font-display text-[9rem] font-semibold leading-none md:text-[12rem]">
+              <span className="outline-num floaty block font-display text-[6.5rem] font-semibold leading-none sm:text-[9rem] md:text-[12rem]">
                 7
               </span>
               <p className="mt-6 text-sm uppercase tracking-[0.2em] text-mist">
@@ -347,7 +347,7 @@ export default function Home() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={100}>
-              <h2 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
+              <h2 className="mt-6 font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
                 What Is Immediate AI?
               </h2>
             </Reveal>
@@ -399,7 +399,7 @@ export default function Home() {
                 </p>
               </Reveal>
               <Reveal delay={100}>
-                <h2 className="mt-6 font-display text-4xl font-semibold leading-tight text-[#ffffff] md:text-6xl">
+                <h2 className="mt-6 font-display text-[2rem] font-semibold leading-tight text-[#ffffff] sm:text-4xl md:text-6xl">
                   Join <span className="text-[#ffb806]">Now</span>
                 </h2>
               </Reveal>
@@ -432,7 +432,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
               <p className="label">Features</p>
-              <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+              <h2 className="mt-6 max-w-2xl font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
                 Seven Tools That Turn Noise Into Clarity
               </h2>
             </Reveal>
@@ -492,7 +492,7 @@ export default function Home() {
             })}
           </div>
 
-          <p className="mt-10 text-sm leading-relaxed text-mist/70">
+          <p className="mt-10 text-sm leading-relaxed text-mist">
             Signals and analysis are research tools. They are not financial
             advice and they never promise profit.
           </p>
@@ -506,7 +506,7 @@ export default function Home() {
             <p className="label">How It Works</p>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+            <h2 className="mt-6 max-w-3xl font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
               From Sign Up To First Trade In Three Steps
             </h2>
           </Reveal>
@@ -552,7 +552,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
               <p className="label">Live Market Data</p>
-              <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+              <h2 className="mt-6 max-w-2xl font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
                 The Markets You Follow, In One View
               </h2>
             </Reveal>
@@ -576,7 +576,7 @@ export default function Home() {
             <p className="label">The Difference</p>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+            <h2 className="mt-6 max-w-3xl font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
               Why Immediate AI?
             </h2>
           </Reveal>
@@ -591,7 +591,7 @@ export default function Home() {
                       : "md:pr-8"
                   }`}
                 >
-                  <span className="font-display text-6xl font-semibold text-volt/70">
+                  <span className="font-display text-5xl font-semibold text-volt sm:text-6xl">
                     {r.num}
                   </span>
                   <h3 className="mt-5 font-display text-xl font-semibold">
@@ -613,7 +613,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
               <p className="label">Security And Trust</p>
-              <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">
+              <h2 className="mt-6 max-w-2xl font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
                 Your Data Stays Yours
               </h2>
             </Reveal>
@@ -655,7 +655,7 @@ export default function Home() {
                 <p className="label">FAQs</p>
               </Reveal>
               <Reveal delay={100}>
-                <h2 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-5xl">
+                <h2 className="mt-6 font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl md:text-5xl">
                   Questions Traders Ask Us Most
                 </h2>
               </Reveal>

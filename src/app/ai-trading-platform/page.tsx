@@ -112,7 +112,7 @@ export default function AITradingPlatformPage() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 What Is An AI Trading Platform?
               </h2>
             </Reveal>
@@ -137,6 +137,8 @@ export default function AITradingPlatformPage() {
               <img
                 src="/immediateai-img03.avif"
                 alt="AI trading platform market analysis"
+                loading="lazy"
+                decoding="async"
                 className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
               />
             </Reveal>
@@ -148,7 +150,7 @@ export default function AITradingPlatformPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Platform Tools</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               What You Get Inside The Platform
             </h2>
           </Reveal>
@@ -181,7 +183,7 @@ export default function AITradingPlatformPage() {
           <div className="lg:col-span-5">
             <Reveal>
               <p className="label">How It Works</p>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 Three Steps To A Working Plan
               </h2>
             </Reveal>
@@ -221,7 +223,7 @@ export default function AITradingPlatformPage() {
           </div>
           <div className="lg:col-span-8">
             <Reveal>
-              <h2 className="font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 An Automated Trading Platform That Does Not Trade Without You
               </h2>
             </Reveal>
@@ -248,7 +250,7 @@ export default function AITradingPlatformPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Common Questions</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               AI Trading Platform FAQs
             </h2>
           </Reveal>

@@ -24,6 +24,7 @@ const MEDIUM_CACHE = "public, max-age=2592000";
 const cachedAssets: Array<{ source: string; cache: string }> = [
   { source: "/videos/:path*", cache: LONG_CACHE },
   { source: "/images/:path*", cache: LONG_CACHE },
+  { source: "/images/banner-img.webp", cache: LONG_CACHE },
   { source: "/logo.webp", cache: LONG_CACHE },
   { source: "/favicon.webp", cache: LONG_CACHE },
   { source: "/favicon.ico", cache: LONG_CACHE },
@@ -38,6 +39,9 @@ const cachedAssets: Array<{ source: string; cache: string }> = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   async headers() {
     return [
       {

@@ -148,7 +148,7 @@ export default function AITradingChartAnalysisPage() {
               <p className="label">The Basics</p>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 What Is AI Trading Chart Analysis?
               </h2>
             </Reveal>
@@ -175,6 +175,8 @@ export default function AITradingChartAnalysisPage() {
               <img
                 src="/immediateai-img06.avif"
                 alt="AI trading chart analysis in action"
+                loading="lazy"
+                decoding="async"
                 className="h-full min-h-[280px] w-full rounded-2xl border border-black/10 object-cover"
               />
             </Reveal>
@@ -187,7 +189,7 @@ export default function AITradingChartAnalysisPage() {
           <div className="lg:col-span-5">
             <Reveal>
               <p className="label">How It Works</p>
-              <h2 className="mt-6 font-display text-3xl font-medium leading-tight md:text-4xl">
+              <h2 className="mt-6 font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
                 From Raw Chart To Clear Read In Four Steps
               </h2>
             </Reveal>
@@ -222,7 +224,7 @@ export default function AITradingChartAnalysisPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Key Benefits</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               What An AI Trading Analyzer Does For You
             </h2>
           </Reveal>
@@ -248,7 +250,7 @@ export default function AITradingChartAnalysisPage() {
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <Reveal>
             <p className="label">Common Questions</p>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h2 className="mt-6 max-w-2xl font-display text-2xl font-medium leading-tight sm:text-3xl md:text-4xl">
               AI Trading Chart Analysis FAQs
             </h2>
           </Reveal>
@@ -256,7 +258,7 @@ export default function AITradingChartAnalysisPage() {
             <FaqList items={FAQS} />
           </div>
           <Reveal delay={150}>
-            <p className="mt-10 text-sm leading-relaxed text-mist/70">
+            <p className="mt-10 text-sm leading-relaxed text-mist">
               Chart analysis is a research tool, not financial advice. No
               pattern, level or indicator guarantees a market move. See our
               full{" "}

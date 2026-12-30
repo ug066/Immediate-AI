@@ -7,6 +7,12 @@
     "build": "next build",
     "start": "next start"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 115",
+    "safari >= 16.4"
+  ],
   "dependencies": {
     "@next/third-parties": "^16.4.6",
     "next": "latest",
