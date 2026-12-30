@@ -24,6 +24,17 @@ const NAMES: Record<string, string> = {
   LTCUSDT: "LTC USD",
 };
 
+const COINGECKO_MAP: Record<string, string> = {
+  BTCUSDT: "bitcoin",
+  ETHUSDT: "ethereum",
+  SOLUSDT: "solana",
+  XRPUSDT: "ripple",
+  BNBUSDT: "binancecoin",
+  DOGEUSDT: "dogecoin",
+  ADAUSDT: "cardano",
+  LTCUSDT: "litecoin",
+};
+
 type Row = {
   name: string;
   price: string;
@@ -78,9 +89,40 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
 
 export default function MarketTable() {
   const [rows, setRows] = useState<Row[]>([]);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+
+    const loadFromCoinGecko = async () => {
+      const ids = SYMBOLS.map((s) => COINGECKO_MAP[s]).join(",");
+      const res = await fetch(
+        `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&price_change_percentage=24h&sparkline=true`
+      );
+      if (!res.ok) throw new Error("coingecko failed");
+      const data = await res.json();
+      if (!Array.isArray(data) || cancelled) return null;
+      const byId = new Map(data.map((d: { id: string }) => [d.id, d]));
+      const fallbackRows: Row[] = [];
+      SYMBOLS.forEach((s) => {
+        const d: any = byId.get(COINGECKO_MAP[s]);
+        if (!d) return;
+        const price = Number(d.current_price) || 0;
+        const change = Number(d.price_change_percentage_24h) || 0;
+        const rawSpark = Array.isArray(d.sparkline_in_7d?.price)
+          ? d.sparkline_in_7d.price.map(Number).filter((n: number) => !isNaN(n))
+          : [];
+        const spark = rawSpark.slice(-12);
+        fallbackRows.push({
+          name: NAMES[s] || s,
+          price: formatPrice(price),
+          change: `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`,
+          up: change >= 0,
+          spark: spark.length >= 2 ? spark : [price, price],
+        });
+      });
+      return fallbackRows.length > 0 ? fallbackRows : null;
+    };
 
     const load = async () => {
       try {
@@ -96,7 +138,10 @@ export default function MarketTable() {
             return { s, closes };
           })
         );
-        if (cancelled || results.some((r) => r.closes.length === 0)) return;
+        if (cancelled) return;
+        if (results.some((r) => r.closes.length === 0)) {
+          throw new Error("binance data incomplete");
+        }
         setRows(
           results.map(({ s, closes }) => {
             const last = closes[closes.length - 1];
@@ -111,8 +156,19 @@ export default function MarketTable() {
             };
           })
         );
+        setFailed(false);
       } catch {
-        /* keep previous data */
+        try {
+          const fallbackRows = await loadFromCoinGecko();
+          if (cancelled || !fallbackRows) {
+            if (!cancelled) setFailed(true);
+            return;
+          }
+          setRows(fallbackRows);
+          setFailed(false);
+        } catch {
+          if (!cancelled) setFailed(true);
+        }
       }
     };
 
@@ -126,8 +182,49 @@ export default function MarketTable() {
 
   return (
     <div className="rounded-2xl border border-[#ffffff]/10 bg-[#0c0e12] p-6 shadow-[0_24px_70px_-30px_rgba(10,12,20,0.5)] md:p-10">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left">
+      {/* Mobile: stacked rows so nothing is cut off or needs sideways scrolling */}
+      {rows.length === 0 ? (
+        <p className="py-10 text-center text-sm text-[#8a8880] md:hidden">
+          {failed
+            ? "Live market data is unavailable right now. Please try again shortly."
+            : "Loading live market data..."}
+        </p>
+      ) : (
+        <ul className="md:hidden">
+          {rows.map((m) => (
+            <li
+              key={m.name}
+              className="flex items-center justify-between gap-4 border-b border-[#ffffff]/10 py-4 last:border-b-0"
+            >
+              <div className="min-w-0">
+                <span className="flex items-center gap-3 font-display text-base font-medium text-[#e8e6df]">
+                  <span
+                    className={`pulse-dot h-1.5 w-1.5 shrink-0 rounded-full ${
+                      m.up ? "bg-[#ffb806]" : "bg-[#ff6b5e]"
+                    }`}
+                  />
+                  {m.name}
+                </span>
+                <p className="mt-1 pl-[18px] text-sm text-[#f1efe7] tabular-nums">
+                  {m.price}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-4">
+                <span
+                  className={`text-sm font-medium tabular-nums ${
+                    m.up ? "text-[#ffb806]" : "text-[#ff6b5e]"
+                  }`}
+                >
+                  {m.change}
+                </span>
+                <Sparkline points={m.spark} up={m.up} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-[#ffffff]/10">
               <th className="py-4 pr-6 text-sm font-medium text-[#8a8880]">
@@ -146,7 +243,9 @@ export default function MarketTable() {
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={4} className="py-10 text-center text-sm text-[#8a8880]">
-                  Loading live market data...
+                  {failed
+                    ? "Live market data is unavailable right now. Please try again shortly."
+                    : "Loading live market data..."}
                 </td>
               </tr>
             ) : (

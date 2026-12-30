@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -19,6 +19,8 @@ export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,6 +34,43 @@ export default function SiteNav() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    const firstLink = panel?.querySelector<HTMLElement>("a");
+    firstLink?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key === "Tab" && panel) {
+        const links = Array.from(
+          panel.querySelectorAll<HTMLElement>("a[href]")
+        );
+        if (links.length === 0) return;
+        const first = links[0];
+        const last = links[links.length - 1];
+        const active = document.activeElement;
+        const inside = active instanceof Node && panel.contains(active);
+        if (e.shiftKey) {
+          if (!inside || active === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!inside || active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -75,9 +114,11 @@ export default function SiteNav() {
           </nav>
 
           <button
+            ref={menuButtonRef}
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 xl:hidden"
           >
             <span
@@ -95,25 +136,34 @@ export default function SiteNav() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#0d0f14] px-8 pt-[76px] xl:hidden">
-          <nav className="flex flex-col">
-            {LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-[#ffffff]/10 py-5 font-display text-3xl font-medium text-[#e8e6df]"
-              >
-                {l.label}
-                <span className="text-2xl text-[#ffb806]" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            ))}
-          </nav>
-          <p className="mt-10 text-center text-sm text-[#8a8880]">
-            AI trading platform for global traders
-          </p>
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Main menu"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[#0d0f14] px-8 pb-8 pt-[76px] xl:hidden"
+        >
+          <div className="my-auto">
+            <nav className="flex flex-col">
+              {LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between border-b border-[#ffffff]/10 py-5 font-display text-3xl font-medium text-[#e8e6df]"
+                >
+                  {l.label}
+                  <span className="text-2xl text-[#ffb806]" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </nav>
+            <p className="mt-10 text-center text-sm text-[#8a8880]">
+              AI trading platform for global traders
+            </p>
+          </div>
         </div>
       )}
     </>

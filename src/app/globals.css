@@ -156,13 +156,12 @@ summary:focus-visible {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(26px);
+  opacity: 1;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-in {
-  opacity: 1;
-  transform: translateY(0);
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(26px);
 }
 
 .bg-grid {
@@ -332,7 +331,8 @@ input:-webkit-autofill:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal.reveal-pending {
     opacity: 1;
     transform: none;
     transition: none;

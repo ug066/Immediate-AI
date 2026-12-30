@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 const SECTIONS = [
   {
     title: "Last Updated",
-    body: ["This Privacy Policy was last updated on March 3, 2026."],
+    body: ["This Privacy Policy was last updated on December 30, 2026."],
   },
   {
     title: "Information We Collect",
@@ -36,6 +36,26 @@ const SECTIONS = [
     body: [
       "We use cookies and similar technologies to keep you signed in, remember your preferences and understand how the platform is used.",
       "You can control cookies through your browser settings. Blocking some cookies may affect how the platform works.",
+    ],
+  },
+  {
+    title: "Analytics",
+    body: [
+      "We use Google Tag Manager to load Google Analytics 4 on this website. Google Analytics records how visitors use the site, such as the pages viewed, time spent on a page, approximate location derived from your IP address, and browser and device type. Google processes this data on our behalf so we can understand which pages help visitors and fix problems.",
+      "We do not run advertising or remarketing pixels. We do not send your name, email address or phone number to Google Analytics. You can block analytics cookies in your browser settings and the website will still work.",
+    ],
+  },
+  {
+    title: "Lead Form And Service Providers",
+    body: [
+      "When you submit a form on this website, the details you enter (first name, last name, email address and phone number) are sent together with the page address to our lead management service provider so that your request can be processed and you can be contacted about registration.",
+      "That provider processes the data on our instructions and only for that purpose.",
+    ],
+  },
+  {
+    title: "Market Data And Other Third Parties",
+    body: [
+      "The live price ticker and market table on the homepage load market data directly from public exchange data providers (Binance, with CoinGecko as a backup). Your browser contacts those providers directly, so they receive your IP address and basic request information as part of that request. We do not send your form details to them.",
     ],
   },
   {

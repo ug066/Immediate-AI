@@ -61,15 +61,19 @@ export default function SignalFeed() {
           {ROWS.map((r) => (
             <li
               key={r.time}
-              className="grid grid-cols-[56px_84px_1fr_auto] items-baseline gap-3 border-b border-white/8 py-5 md:gap-5"
+              className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 border-b border-white/8 py-5 md:grid-cols-[56px_84px_1fr_auto] md:gap-5"
             >
-              <span className="text-sm text-mist/70 tabular-nums">{r.time}</span>
-              <span className="font-display text-sm font-semibold text-paper/90">
+              <span className="order-1 text-sm text-mist/70 tabular-nums md:order-none">
+                {r.time}
+              </span>
+              <span className="order-2 font-display text-sm font-semibold text-paper/90 md:order-none">
                 {r.market}
               </span>
-              <span className="leading-relaxed text-mist">{r.text}</span>
+              <span className="order-4 col-span-3 leading-relaxed text-mist md:order-none md:col-span-1">
+                {r.text}
+              </span>
               <span
-                className={`flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] ${r.color}`}
+                className={`order-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] md:order-none ${r.color}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${r.dot}`} />
                 {r.tag}

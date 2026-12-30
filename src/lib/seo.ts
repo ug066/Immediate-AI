@@ -40,7 +40,9 @@ export function pageMeta({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    ...(noindex
+      ? { robots: { index: false, follow: false } }
+      : { alternates: { canonical: url } }),
     openGraph: {
       title: fullTitle,
       description,
@@ -56,7 +58,6 @@ export function pageMeta({
       description,
       images: [SHARE_IMAGE.url],
     },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

@@ -8,7 +8,8 @@ import { GUIDES } from "@/content/guides";
  * engines nothing and can be ignored by them.
  */
 const CONTENT_UPDATED = "2026-12-02";
-const LEGAL_UPDATED = "2026-11-30";
+const NEW_PAGES_UPDATED = "2026-12-30";
+const PRIVACY_UPDATED = "2026-12-30";
 
 const ROUTES: Array<{
   path: string;
@@ -23,10 +24,12 @@ const ROUTES: Array<{
   { path: "/automated-trading-software", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
   { path: "/ai-trading-assistant", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" },
   { path: "/guides", priority: 0.8, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.6, lastModified: NEW_PAGES_UPDATED, changeFrequency: "monthly" },
+  { path: "/faq", priority: 0.7, lastModified: NEW_PAGES_UPDATED, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, lastModified: CONTENT_UPDATED, changeFrequency: "yearly" },
-  { path: "/risk-disclaimer", priority: 0.5, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
-  { path: "/privacy-policy", priority: 0.3, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
-  { path: "/terms-and-conditions", priority: 0.3, lastModified: LEGAL_UPDATED, changeFrequency: "yearly" },
+  { path: "/risk-disclaimer", priority: 0.5, lastModified: "2026-11-30", changeFrequency: "yearly" },
+  { path: "/privacy-policy", priority: 0.3, lastModified: PRIVACY_UPDATED, changeFrequency: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.3, lastModified: "2026-03-03", changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

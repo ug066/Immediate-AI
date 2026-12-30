@@ -14,6 +14,8 @@ const COLUMNS = [
   {
     title: "Company",
     links: [
+      { label: "About Us", href: "/about" },
+      { label: "FAQ", href: "/faq" },
       { label: "Trading Guides", href: "/guides" },
       { label: "How To Backtest A Strategy", href: "/guides/how-to-backtest-a-trading-strategy" },
       { label: "Paper Trading For Beginners", href: "/guides/paper-trading-for-beginners" },

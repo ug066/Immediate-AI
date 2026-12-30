@@ -111,33 +111,6 @@ const REASONS = [
   },
 ];
 
-const REVIEWS = [
-  {
-    quote:
-      "I spent a year guessing before this. The chart analysis alone saved me hours every day.",
-    name: "Marcus T.",
-    role: "Day Trader",
-  },
-  {
-    quote:
-      "Paper trading taught me more in a month than YouTube did in a year.",
-    name: "Aisha K.",
-    role: "Beginner Trader",
-  },
-  {
-    quote:
-      "The risk checks stopped my worst habit. I finally know my exposure before I click.",
-    name: "Daniel R.",
-    role: "Swing Trader",
-  },
-  {
-    quote:
-      "Signals come with reasons. I check them against my own plan and decide for myself.",
-    name: "Sofia M.",
-    role: "Part Time Trader",
-  },
-];
-
 const SECURITY = [
   {
     icon: "lock",
@@ -673,60 +646,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. REVIEWS: moving marquee of quotes */}
-      <section
-        id="reviews"
-        className="relative overflow-hidden border-t border-white/5 py-28"
-      >
-        <div
-          className="absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-iris/8 blur-[140px]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal>
-            <p className="label">Reviews</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">
-              Real Words From Real Traders
-            </h2>
-          </Reveal>
-
-          <div className="marquee mt-16">
-            <div className="marquee-track">
-              {[0, 1].map((n) => (
-                <ul
-                  key={n}
-                  aria-hidden={n === 1}
-                  className="flex shrink-0 gap-12 pr-12"
-                >
-                  {REVIEWS.map((r) => (
-                    <li
-                      key={r.name}
-                      className="w-[400px] shrink-0 border-t border-white/8 pt-6"
-                    >
-                      <p className="text-volt" aria-label="Five star review">
-                        ★★★★★
-                      </p>
-                      <p className="mt-5 text-lg leading-relaxed text-paper/85">
-                        {r.quote}
-                      </p>
-                      <p className="mt-5 text-sm text-mist">
-                        <span className="font-semibold text-paper/90">
-                          {r.name}
-                        </span>{" "}
-                        · {r.role}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FAQS: sticky heading + accordion */}
+      {/* 9. FAQS: sticky heading + accordion */}
       <section id="faq" className="border-t border-white/5 bg-coal">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-28 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-4">

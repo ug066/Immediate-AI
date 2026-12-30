@@ -1,0 +1,26 @@
+{
+  "name": "Immediate AI",
+  "short_name": "Immediate AI",
+  "description": "Immediate AI - AI trading platform with market analysis, chart analysis, signals, paper trading, a strategy builder and backtesting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0d0f14",
+  "icons": [
+    {
+      "src": "/favicon.webp",
+      "sizes": "128x128",
+      "type": "image/webp"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
