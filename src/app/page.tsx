@@ -766,7 +766,7 @@ export default function Home() {
         label="Join Immediate AI"
         title="Your Next Trade Starts With A Plan"
         sub="Create a free account, explore the platform and see if Immediate AI fits the way you trade."
-        primary={{ label: "Open Free Account", href: "/#get-started" }}
+        primary={{ label: "Open Free Account", href: "https://vectorai360.com/" }}
         secondary={{
           label: "Learn Chart Analysis",
           href: "/ai-trading-chart-analysis",

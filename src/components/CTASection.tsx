@@ -18,6 +18,7 @@ export default function CTASection({
   primary,
   secondary,
 }: Props) {
+  const isExternal = (href: string) => /^https?:\/\//i.test(href);
   return (
     <section
       id={id}
@@ -43,9 +44,20 @@ export default function CTASection({
         </Reveal>
         <Reveal delay={260}>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href={primary.href} className="btn btn-volt">
-              {primary.label} <span className="arr" aria-hidden="true">→</span>
-            </Link>
+            {isExternal(primary.href) ? (
+              <a
+                href={primary.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-volt"
+              >
+                {primary.label} <span className="arr" aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <Link href={primary.href} className="btn btn-volt">
+                {primary.label} <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            )}
             {secondary && (
               <Link href={secondary.href} className="btn btn-ghost">
                 {secondary.label}
