@@ -473,7 +473,7 @@ export default function Home() {
 
           <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => {
-              const featured = i === 0;
+              const featured = i === 0 || i === FEATURES.length - 1;
               return (
                 <Reveal
                   key={f.title}
