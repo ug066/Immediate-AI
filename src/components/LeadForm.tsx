@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SITE_URL } from "@/lib/seo";
 
 declare global {
   interface Window {
@@ -65,25 +66,6 @@ async function detectCountry() {
     }
   }
   return "us";
-}
-
-function collectUtm() {
-  const params = new URLSearchParams(window.location.search);
-  const keys = [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_term",
-    "utm_content",
-    "aff_id",
-    "click_id",
-  ];
-  const out: Record<string, string> = {};
-  keys.forEach((k) => {
-    const v = params.get(k);
-    if (v) out[k] = v;
-  });
-  return out;
 }
 
 type Props = {
@@ -198,17 +180,15 @@ export default function LeadForm({
     setStatus("submitting");
 
     const payload = {
+      email: email.trim(),
       firstName: firstName.trim(),
       lastName: lastName.trim(),
-      email: email.trim(),
       phone: itiRef.current?.getNumber?.() || phone.trim(),
-      password: "Lh23s3",
-      offerName: "Immediate-AI-site",
-      offerWebsite: window.location.href,
-      source_page: pathname,
-      form_name: formName,
-      ...collectUtm(),
-      submitted_at: new Date().toISOString(),
+      offerName: "Immediate-AI-Site",
+      offerWebsite: SITE_URL,
+      custom1: SITE_URL,
+      custom2: window.location.href,
+      custom3: "a",
     };
 
     try {
