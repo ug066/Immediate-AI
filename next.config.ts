@@ -8,7 +8,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.binance.com https://api.coingecko.com`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.binance.com https://api.coingecko.com https://meridianc-au.com`,
   "media-src 'self'",
   "frame-src https://www.googletagmanager.com",
   "object-src 'none'",

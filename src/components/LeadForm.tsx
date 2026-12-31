@@ -369,7 +369,6 @@ export default function LeadForm({
       }
 
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
-      if (!responseStatus) throw new Error("Missing response status");
 
       if (mountedRef.current) router.push("/thank-you");
     } catch (err) {
