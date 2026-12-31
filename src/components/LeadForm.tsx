@@ -16,7 +16,10 @@ const ITI_CSS = "/vendor/intl-tel-input/css/intlTelInput.css";
 const ITI_JS = "/vendor/intl-tel-input/js/intlTelInput.min.js";
 const ITI_UTILS = "/vendor/intl-tel-input/js/utils.js";
 const ENDPOINT = "https://meridianc-au.com/webactive-gb.php";
-const REQUEST_TIMEOUT_MS = 15000;
+// The lead relay creates the account upstream and can take well over 15
+// seconds on a valid submission, so the request is given 45 seconds before
+// it is aborted.
+const REQUEST_TIMEOUT_MS = 45000;
 const PREFERRED = ["gb", "us", "ca", "au", "de", "fr", "es", "it"];
 
 // Country pre-selection comes from the browser timezone only. No IP
